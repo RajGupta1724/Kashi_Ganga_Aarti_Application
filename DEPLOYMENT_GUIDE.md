@@ -17,6 +17,7 @@ Set secrets in the hosting provider's secret store, not in source control or com
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Required for durable production uploads. Validate upload/read/delete behavior before announcing media support. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER`, `SMTP_USE_TLS` | Required for password-reset email delivery. Verify sender and inbox delivery. |
 | `GOOGLE_ANALYTICS_ID` | Optional. Analytics loads only after explicit visitor consent; configure only the owner-approved ID and consent policy. |
+| `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` | Optional one-time first-admin setup. Set all three as Render secrets before the initial start; use a 12+ character password and remove the secrets after account creation. |
 
 Use the supplied `render.yaml` for the application build/start commands. The start command runs `python -m alembic upgrade head` before starting Uvicorn. The health endpoint is `/health/`.
 
@@ -26,7 +27,7 @@ Use the supplied `render.yaml` for the application build/start commands. The sta
 2. Back up the production database and verify that the backup can be restored before deploying the automatic migration start command. Do not use the local SQLite database as a production backup.
 3. Review the Alembic revisions and compare the expected schema with the actual production schema. The baseline migration stops if the existing schema is partial or missing required columns.
 4. Deploy the reviewed revision. Render applies pending migrations at service start before Uvicorn. If a migration fails, startup exits; check Render logs and do not bypass the failure or point the app at an unverified schema.
-5. Create the first persisted administrator once with `python -m app.bootstrap_admin` in a controlled shell after the migration completes.
+5. To create the first persisted administrator automatically, configure all three `BOOTSTRAP_ADMIN_*` secrets before service startup. The start command creates an administrator only when one does not already exist. Remove these secrets after creation. If the variables are absent, the service starts without creating an account; if only some are present, startup exits with a configuration error.
 6. Configure Cloudinary and SMTP, then verify each integration using the operator's approved test assets and mailboxes.
 7. Populate and owner-verify the Local Business Profile before relying on its public contact details or LocalBusiness structured data.
 8. Smoke-test public pages, booking inquiry flow, login/role boundaries, password reset, media, sitemap, robots, canonicals, and the health endpoint.

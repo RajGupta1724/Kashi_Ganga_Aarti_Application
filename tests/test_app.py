@@ -6,6 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.admin_security import hash_password, verify_password
+from app.bootstrap_admin import main as bootstrap_admin_main
+from app.config import get_settings
 from app.database import SessionLocal
 from app.main import app
 from app.models import AdminUser, ContentEntry, LocalBusinessProfile, ServiceReview
@@ -95,6 +97,50 @@ def test_persisted_admin_login_and_role_boundary(client):
     assert client.get("/admin/users/").status_code == 403
     assert verify_password("correct-horse-battery-staple", hash_password("correct-horse-battery-staple"))
     assert not verify_password("wrong-password", hash_password("correct-horse-battery-staple"))
+
+
+def test_auto_admin_bootstrap_creates_only_one_account_from_secrets(monkeypatch, capsys):
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_USERNAME", "initial-owner")
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_EMAIL", "initial-owner@example.com")
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_PASSWORD", "long-test-admin-secret")
+    get_settings.cache_clear()
+    try:
+        assert bootstrap_admin_main(["--from-env"]) == 0
+        assert bootstrap_admin_main(["--from-env"]) == 0
+        with SessionLocal() as db:
+            admins = db.query(AdminUser).filter_by(role="administrator").all()
+            assert len(admins) == 1
+            assert admins[0].username == "initial-owner"
+            assert verify_password("long-test-admin-secret", admins[0].password_hash)
+        output = capsys.readouterr()
+        assert "long-test-admin-secret" not in output.out + output.err
+    finally:
+        get_settings.cache_clear()
+
+
+def test_auto_admin_bootstrap_skips_without_secrets(monkeypatch):
+    for key in ("BOOTSTRAP_ADMIN_USERNAME", "BOOTSTRAP_ADMIN_EMAIL", "BOOTSTRAP_ADMIN_PASSWORD"):
+        monkeypatch.delenv(key, raising=False)
+    get_settings.cache_clear()
+    try:
+        assert bootstrap_admin_main(["--from-env"]) == 0
+        with SessionLocal() as db:
+            assert db.query(AdminUser).count() == 0
+    finally:
+        get_settings.cache_clear()
+
+
+def test_auto_admin_bootstrap_rejects_partial_secrets(monkeypatch):
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_USERNAME", "initial-owner")
+    monkeypatch.delenv("BOOTSTRAP_ADMIN_EMAIL", raising=False)
+    monkeypatch.delenv("BOOTSTRAP_ADMIN_PASSWORD", raising=False)
+    get_settings.cache_clear()
+    try:
+        assert bootstrap_admin_main(["--from-env"]) == 2
+        with SessionLocal() as db:
+            assert db.query(AdminUser).count() == 0
+    finally:
+        get_settings.cache_clear()
 
 
 def test_editor_can_publish_safe_blog_content_and_sitemap_excludes_drafts(client):

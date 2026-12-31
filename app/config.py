@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     smtp_sender: str = ""
     smtp_use_tls: bool = True
     analytics_measurement_id: str = ""
+    bootstrap_admin_username: str = ""
+    bootstrap_admin_email: str = ""
+    bootstrap_admin_password: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -49,4 +52,7 @@ def get_settings() -> Settings:
         smtp_sender=os.getenv("SMTP_SENDER", ""),
         smtp_use_tls=os.getenv("SMTP_USE_TLS", "true").lower() in {"1", "true", "yes", "on"},
         analytics_measurement_id=os.getenv("GOOGLE_ANALYTICS_ID", ""),
+        bootstrap_admin_username=os.getenv("BOOTSTRAP_ADMIN_USERNAME", ""),
+        bootstrap_admin_email=os.getenv("BOOTSTRAP_ADMIN_EMAIL", ""),
+        bootstrap_admin_password=os.getenv("BOOTSTRAP_ADMIN_PASSWORD", ""),
     )

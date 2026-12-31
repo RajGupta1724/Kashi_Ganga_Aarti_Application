@@ -32,13 +32,13 @@ Application import does not create or alter database tables. The Render start co
 
 ## Administrator
 
-After migrations, create the first administrator from a secure shell:
+For local development, create the first administrator interactively after migrations:
 
 ```powershell
 python -m app.bootstrap_admin
 ```
 
-The command prompts for credentials without echoing the password. Additional editor/admin accounts can be managed at `/admin/users/`. Password reset email requires the `SMTP_*` settings.
+The command prompts for credentials without echoing the password. On Render, set `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_EMAIL`, and `BOOTSTRAP_ADMIN_PASSWORD` as dashboard secrets. Startup creates that administrator only if no administrator exists; unset/remove those secrets after creation. If all three are absent, bootstrap is skipped. Additional editor/admin accounts can be managed at `/admin/users/`. Password reset email requires the `SMTP_*` settings.
 
 Admin sessions use persisted users and scrypt password hashes. Do not configure a shared default password.
 
@@ -68,7 +68,7 @@ Use the supplied `render.yaml`.
 
 Set the `SMTP_*` values for password recovery and `CLOUDINARY_*` values for persistent media. Optionally set `SITE_ORIGIN` and `GOOGLE_ANALYTICS_ID`.
 
-The Render start command applies pending migrations. Back up and verify restore of the production database before deploying this behavior. After the service starts, create the initial administrator once in a controlled Render shell with `python -m app.bootstrap_admin`.
+The Render start command applies pending migrations and then runs the one-time administrator bootstrap from the configured `BOOTSTRAP_ADMIN_*` secrets before starting the web process. Back up and verify restore of the production database before deploying this behavior. Remove the bootstrap secrets after the administrator has been created; future starts skip account creation when an administrator already exists.
 
 ## SEO and public routes
 

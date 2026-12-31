@@ -7,14 +7,14 @@
 
 | Check | Result |
 |---|---|
-| `python -m pytest -q` | **14 passed** |
+| `python -m pytest -q` | **17 passed** |
 | `python -m compileall -q app tests` | Passed |
 | `git diff --check` | Passed |
 | `python -m alembic upgrade head` against a newly created temporary SQLite database | Passed |
 | Isolated Uvicorn homepage probe | HTTP 200; no LocalBusiness schema was emitted without a verified profile. |
 | Post-deploy smoke check after `b9a2cf6` | `/`, `/services/`, `/sitemap.xml`, and `/health/` each returned HTTP 200. |
 
-Coverage includes public routes, host allowlisting, persisted admin login and role boundaries, CSRF-protected admin operations, safe CMS publication/draft sitemap behavior, SEO overrides, verified LocalBusiness output, reset-token reuse, login throttling, media signature checks, and review moderation.
+Coverage includes public routes, host allowlisting, persisted admin login and role boundaries, one-time environment-secret admin bootstrap, CSRF-protected admin operations, safe CMS publication/draft sitemap behavior, SEO overrides, verified LocalBusiness output, reset-token reuse, login throttling, media signature checks, and review moderation.
 
 Two non-failing warnings remain in the test output: Starlette's TestClient reports an `httpx` deprecation, and SQLAlchemy warns about existing `datetime.utcnow()` model defaults.
 

@@ -2,13 +2,15 @@
 
 ## Sign in and account roles
 
-Open `/admin/login/`. The first administrator is created after database migrations with:
+Open `/admin/login/`. For local development, create the first administrator after database migrations with:
 
 ```powershell
 python -m app.bootstrap_admin
 ```
 
 The CLI prompts for a username, email, and password. Do not share administrator credentials or use a shared default password.
+
+On Render, set `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_EMAIL`, and `BOOTSTRAP_ADMIN_PASSWORD` as dashboard secrets before restarting/deploying the app. Startup creates an administrator only if none exists. Use a unique password of at least 12 characters. Remove the three bootstrap secrets after creation; they are not printed to logs. If only some of the variables are set, startup stops with an explicit configuration error.
 
 - **Administrator:** manage users and bookings, review submissions, and access CMS, media, and SEO settings.
 - **Editor:** manage CMS content, media, SEO overrides, and the business profile; cannot manage accounts or booking administration.
