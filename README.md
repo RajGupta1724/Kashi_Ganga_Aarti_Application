@@ -22,13 +22,13 @@ The default local database is SQLite. Set `DATABASE_URL` for PostgreSQL:
 DATABASE_URL=postgresql://user:password@host:5432/database
 ```
 
-Apply reviewed schema migrations before starting the application:
+Apply schema migrations before starting the application:
 
 ```powershell
 python -m alembic upgrade head
 ```
 
-Application import does not create or alter database tables.
+Application import does not create or alter database tables. The Render start command applies pending Alembic migrations before launching the web process. Back up the production database before the first deployment with this behavior enabled; a failed migration stops startup instead of serving against a partial schema.
 
 ## Administrator
 
@@ -62,13 +62,13 @@ python -m pytest -q
 Use the supplied `render.yaml`.
 
 - Build: `pip install -r requirements.txt`
-- Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Start: `python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - Health: `/health/`
 - Set `SECRET_KEY`, `DATABASE_URL`, and `ALLOWED_HOSTS`; create a persisted administrator as described above.
 
 Set the `SMTP_*` values for password recovery and `CLOUDINARY_*` values for persistent media. Optionally set `SITE_ORIGIN` and `GOOGLE_ANALYTICS_ID`.
 
-Run database migrations and bootstrap the initial administrator in a controlled Render shell before traffic is switched. Back up and verify restore of the production database first. Do not execute migrations automatically against production.
+The Render start command applies pending migrations. Back up and verify restore of the production database before deploying this behavior. After the service starts, create the initial administrator once in a controlled Render shell with `python -m app.bootstrap_admin`.
 
 ## SEO and public routes
 
