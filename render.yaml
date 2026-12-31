@@ -3,8 +3,8 @@ services:
     name: kashi-ganga-aarti-app
     env: python
     plan: free
-    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput
-    startCommand: gunicorn kashi_ganga.wsgi:application
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DEBUG
         value: "False"

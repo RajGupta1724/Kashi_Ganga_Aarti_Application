@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     secret_key: str = "change-this-in-production"
     database_url: str = f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
     whatsapp_number: str = "919235054005"
-    allowed_hosts: str = "kashigangaaarti.in,www.kashigangaaarti.in,localhost,127.0.0.1"
+    allowed_hosts: str = "kashigangaaarti.in,www.kashigangaaarti.in,localhost,127.0.0.1,testserver"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -26,5 +26,5 @@ def get_settings() -> Settings:
         secret_key=os.getenv("SECRET_KEY", "change-this-in-production"),
         database_url=os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
         whatsapp_number=os.getenv("WHATSAPP_NUMBER", "919235054005"),
-        allowed_hosts=os.getenv("ALLOWED_HOSTS", "kashigangaaarti.in,www.kashigangaaarti.in,localhost,127.0.0.1"),
+        allowed_hosts=os.getenv("ALLOWED_HOSTS", "kashigangaaarti.in,www.kashigangaaarti.in,localhost,127.0.0.1,testserver"),
     )

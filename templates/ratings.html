@@ -123,7 +123,7 @@
             </div>
             <p class="rating-feed-text">{{ review.review }}</p>
           </article>
-          {% empty %}
+          {% else %}
           <div class="rating-feed-empty">Be the first to share your experience after booking a ceremony.</div>
           {% endfor %}
         </div>
