@@ -5,43 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- SEO Meta Tags -->
-  <title>{% block title %}Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Book Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events.{% endblock %}" />
-  <meta name="keywords" content="{% block meta_keywords %}Ganga Aarti Booking, Varanasi Ganga Aarti Service, Private Ganga Aarti Ceremony{% endblock %}" />
+  <title>{% if seo_override and seo_override.title %}{{ seo_override.title }}{% else %}{% block title %}Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi{% endblock %}{% endif %}</title>
+  <meta name="description" content="{% if seo_override and seo_override.description %}{{ seo_override.description }}{% else %}{% block meta_description %}Book Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events.{% endblock %}{% endif %}" />
   <meta name="author" content="Kashi Ganga" />
-  <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}" />
+  <meta name="robots" content="{% if seo_override and not seo_override.is_indexable %}noindex, nofollow{% else %}{% block meta_robots %}index, follow{% endblock %}{% endif %}" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="{% block og_title %}Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi{% endblock %}" />
-  <meta property="og:description" content="{% block og_description %}Book sacred Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events.{% endblock %}" />
+  <meta property="og:title" content="{% if seo_override and seo_override.title %}{{ seo_override.title }}{% else %}{% block og_title %}Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi{% endblock %}{% endif %}" />
+  <meta property="og:description" content="{% if seo_override and seo_override.description %}{{ seo_override.description }}{% else %}{% block og_description %}Book sacred Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events.{% endblock %}{% endif %}" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="{% block og_url %}{{ site_origin }}{{ request.url.path }}{% endblock %}" />
+  <meta property="og:url" content="{{ site_origin }}{{ seo_override.canonical_path if seo_override and seo_override.canonical_path else request.url.path }}" />
   <meta property="og:image" content="{% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi" />
-  <meta name="twitter:description" content="Book sacred Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events." />
+  <meta name="twitter:title" content="{% if seo_override and seo_override.title %}{{ seo_override.title }}{% else %}Kashi Ganga Aarti | Ganga Aarti Booking in Varanasi{% endif %}" />
+  <meta name="twitter:description" content="{% if seo_override and seo_override.description %}{{ seo_override.description }}{% else %}Book sacred Ganga Aarti ceremonies in Varanasi for weddings, birthdays, anniversaries, private blessings, and special family events.{% endif %}" />
 
   <!-- Canonical -->
-  <link rel="canonical" href="{% block canonical %}{{ site_origin }}{{ request.url.path }}{% endblock %}" />
+  <link rel="canonical" href="{% if seo_override and seo_override.canonical_path %}{{ site_origin }}{{ seo_override.canonical_path }}{% elif seo_override %}{{ site_origin }}{{ request.url.path }}{% else %}{% block canonical %}{{ site_origin }}{{ request.url.path }}{% endblock %}{% endif %}" />
 
   <!-- Sitemap & Robots -->
   <link rel="sitemap" href="{{ url_for('sitemap') }}" />
-  <link rel="alternate" href="{{ site_origin }}{{ request.url.path }}" hreflang="en-IN" />
+  <link rel="alternate" href="{{ site_origin }}{{ seo_override.canonical_path if seo_override and seo_override.canonical_path else request.url.path }}" hreflang="en-IN" />
   
-  <!-- Geographic & Contact Info -->
-  <meta name="geo.placename" content="Varanasi, Uttar Pradesh, India" />
-  <meta name="geo.region" content="IN-UP" />
-  <meta name="geo.position" content="25.3201;82.9995" />
-  <meta name="ICBM" content="25.3201, 82.9995" />
-  <meta name="contact" content="rajgupta1782005@gmail.com" />
-  <meta name="organization" content="Kashi Ganga" />
-
   <!-- Technical SEO -->
   <link rel="dns-prefetch" href="//cdn.jsdelivr.net" />
   <link rel="dns-prefetch" href="//cdnjs.cloudflare.com" />
   <link rel="dns-prefetch" href="//fonts.googleapis.com" />
 
   {% block extra_head %}{% endblock %}
+  {% if local_business_schema %}
+  <script type="application/ld+json">{{ local_business_schema|tojson }}</script>
+  {% endif %}
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,7 +61,7 @@
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
     <div class="container">
       <!-- Brand -->
-      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
         <span class="brand-icon">🪔</span>
         <div class="brand-text">
           <span class="brand-name">Kashi Ganga</span>
@@ -86,7 +80,7 @@
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
           <li class="nav-item">
             <a class="nav-link {% if request.url.path in ['/', '/home/'] %}active{% endif %}"
-               href="{{ url_for('home') }}">Home</a>
+               href="{{ url_for('index') }}">Home</a>
           </li>
           <li class="nav-item">
             <a class="nav-link {% if request.url.path == '/services/' %}active{% endif %}"
@@ -95,6 +89,10 @@
           <li class="nav-item">
             <a class="nav-link {% if request.url.path == '/gallery/' %}active{% endif %}"
                href="{{ url_for('gallery') }}">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.url.path.startswith('/blog/') %}active{% endif %}"
+               href="{{ url_for('blog') }}">Guides</a>
           </li>
           <li class="nav-item">
             <a class="nav-link {% if request.url.path == '/about/' %}active{% endif %}"
@@ -144,7 +142,7 @@
 
           <!-- Brand column -->
           <div class="col-lg-4 col-md-6">
-            <a href="{{ url_for('home') }}" class="footer-brand d-flex align-items-center gap-2 mb-3">
+            <a href="{{ url_for('index') }}" class="footer-brand d-flex align-items-center gap-2 mb-3">
               <span style="font-size:2rem;">🪔</span>
               <div>
                 <div class="footer-brand-name">Kashi Ganga</div>
@@ -169,12 +167,12 @@
           <div class="col-lg-2 col-md-6 col-6">
             <h5 class="footer-heading">Quick Links</h5>
             <ul class="footer-links">
-              <li><a href="{{ url_for('home') }}">Home</a></li>
+              <li><a href="{{ url_for('index') }}">Home</a></li>
               <li><a href="{{ url_for('services') }}">Services</a></li>
               <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
               <li><a href="{{ url_for('about') }}">About Us</a></li>
               <li><a href="{{ url_for('ratings') }}">Ratings</a></li>
-              <li><a href="tel:+919235054005">Contact Us</a></li>
+              {% if site_phone_link %}<li><a href="tel:+{{ site_phone_link }}">Contact Us</a></li>{% endif %}
               <li><a href="{{ url_for('booking') }}">Book Now</a></li>
             </ul>
           </div>
@@ -195,29 +193,24 @@
           <div class="col-lg-3 col-md-6" id="footer-contact">
             <h5 class="footer-heading">Contact Us</h5>
             <ul class="footer-contact">
+              {% if site_address %}
               <li>
                 <i class="fas fa-map-marker-alt"></i>
                 <span>{{ site_address }}</span>
               </li>
-              <!-- Inside your base.html <footer> section (Fixing the floating variable) -->
-              <li>
-                <i class="fas fa-phone-alt"></i>
-                <span>+91 92350 54005</span>
-              </li>
+              {% endif %}
               {% if site_phone_primary %}
               <li>
                 <i class="fas fa-phone-alt"></i>
                 <span>{{ site_phone_primary }}</span>
               </li>
               {% endif %}
+              {% if site_email %}
               <li>
                 <i class="fas fa-envelope"></i>
                 <span>{{ site_email }}</span>
               </li>
-              <li>
-                <i class="fas fa-phone-alt"></i>
-                <span>+91 96510 04231</span>
-              </li>
+              {% endif %}
             </ul>
           </div>
 
@@ -229,25 +222,15 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-md-6 text-center text-md-start">
-            <p class="mb-0">Â© 2026 Kashi Ganga. All rights reserved.</p>
+            <p class="mb-0">Â© {{ current_year }} Kashi Ganga. All rights reserved.</p>
           </div>
           <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
             <span class="me-3"><a href="{{ url_for('privacy_policy') }}">Privacy Policy</a></span>
             <span class="me-3"><a href="{{ url_for('disclaimer') }}">Disclaimer</a></span>
             <span><a href="#">Terms of Service</a></span>
           </div>
-          <!-- Disclaimer Notice -->
-          <div style="background:#fffbe6; color:#7a5c00; text-align:center; font-size:0.95rem; padding:8px 0; border-top:1px solid #ffe58f;">
-              Welcome to kashigangaaarti.in – Your Trusted Guide to Kashi Ganga Aarti
-              Discover complete information about the world-famous Ganga Aarti at Dashashwamedh Ghat in Varanasi, including schedules,
-              booking guidance, spiritual significance, nearby attractions, and travel tips.
-
-              Important :
-              KashiGangaAarti.in is a private informational website created to assist pilgrims and tourists. We do not claim ownership of any religious ceremonies, temple authorities, or government services. Users should independently verify all booking, timing, and travel-related information before making arrangements.
-
-              By continuing to use this website, you acknowledge and accept this disclaimer.
-
-              🙏 Har Har Mahadev | Har Har Gange 🙏
+          <div class="small text-center mt-3">
+            Kashi Ganga is an independent private service and is not an official ticketing channel for public ceremonies. A website inquiry is not a confirmed booking; confirm event schedules, access, availability, and terms directly before travel.
           </div>
         </div>
       </div>
@@ -273,5 +256,42 @@
   <script src="/static/js/main.js"></script>
 
   {% block extra_scripts %}{% endblock %}
+  {% if analytics_measurement_id %}
+  <aside id="analytics-consent" role="dialog" aria-label="Analytics preference" style="display:none;position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:10000;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 20px #0002;">
+    <p class="mb-2">Allow optional analytics to help us understand site usage? Analytics loads only if you accept. See our <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>.</p>
+    <button id="analytics-accept" class="btn-primary-custom" type="button">Accept analytics</button>
+    <button id="analytics-decline" class="btn btn-outline-secondary ms-2" type="button">Decline</button>
+  </aside>
+  <script>
+    (() => {
+      const key = "kashi-analytics-consent";
+      const banner = document.getElementById("analytics-consent");
+      const measurementId = "{{ analytics_measurement_id }}";
+      const loadAnalytics = () => {
+        if (window.kashiAnalyticsLoaded) return;
+        window.kashiAnalyticsLoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){ window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", measurementId);
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+        document.head.appendChild(script);
+      };
+      if (localStorage.getItem(key) === "accepted") loadAnalytics();
+      else if (!localStorage.getItem(key)) banner.style.display = "block";
+      document.getElementById("analytics-accept").addEventListener("click", () => {
+        localStorage.setItem(key, "accepted");
+        banner.remove();
+        loadAnalytics();
+      });
+      document.getElementById("analytics-decline").addEventListener("click", () => {
+        localStorage.setItem(key, "declined");
+        banner.remove();
+      });
+    })();
+  </script>
+  {% endif %}
 </body>
 </html>

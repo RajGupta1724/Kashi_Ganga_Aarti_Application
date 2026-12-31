@@ -1,43 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Book Ganga Aarti Experience | Varanasi Evening Ceremony Seats - Kashi Ganga{% endblock %}
-{% block meta_description %}Reserve your seat for the sacred Ganga Aarti ceremony in Varanasi. Choose from general, VIP, and boat seating options. Authentic spiritual experience on the holy Ganga.{% endblock %}
-{% block meta_keywords %}Ganga Aarti Booking, Varanasi Ceremony Seats, VIP Ghat Seating, Boat Booking, Sacred Ceremony Experience, Spiritual Tourism{% endblock %}
+{% block title %}Ganga Aarti Booking Guidance | Kashi Ganga{% endblock %}
+{% block meta_description %}Learn how to distinguish a private ceremony inquiry from public Ganga Aarti event tickets, seating, or boat services in Varanasi.{% endblock %}
+{% block meta_keywords %}Ganga Aarti Booking Guidance, Varanasi Ceremony Inquiry, Public Event Access{% endblock %}
 {% block og_image %}{{ site_origin }}/static/images/aarti2.jpeg{% endblock %}
-{% block extra_head %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EventVenue",
-  "name": "Varanasi Ganga Aarti",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Dashashwamedh Ghat, Assi Ghat",
-    "addressLocality": "Varanasi",
-    "addressRegion": "Uttar Pradesh",
-    "addressCountry": "IN"
-  },
-  "ticketingPolicy": {
-    "@type": "PriceSpecification",
-    "priceCurrency": "INR",
-    "price": "0-1000"
-  }
-}
-</script>
-{% endblock %}
 {% block content %}
-<h1>Ganga Aarti Booking</h1>
-<p>Book your seat for the sacred Ganga Aarti in Varanasi. Experience the spiritual energy up close!</p>
-<h2>How to Book</h2>
+<h1>Ganga Aarti Booking Guidance</h1>
+<p>Public Ganga Aarti events and private ceremony services are different arrangements. This website's form is an inquiry about services offered by Kashi Ganga; it is not an official channel for public-event tickets or seating.</p>
+<h2>Planning to attend a public event?</h2>
 <ol>
-  <li>Visit the ghat early or contact local organizers.</li>
-  <li>Online booking is available for select seats (VIP, boat, front row).</li>
-  <li>Contact us for group bookings or special arrangements.</li>
+  <li>Check current access and event information with the local organizer or venue.</li>
+  <li>Confirm any seating, boat, fee, or payment terms directly with the provider before paying.</li>
+  <li>Do not rely on outdated third-party prices or availability information.</li>
 </ol>
-<h2>Price & Seat Types</h2>
-<ul>
-  <li><strong>General:</strong> Free (standing areas)</li>
-  <li><strong>VIP:</strong> â‚¹300â€“â‚¹500 per person (front row, limited seats)</li>
-  <li><strong>Boat:</strong> â‚¹200â€“â‚¹1000 per person (varies by boat type)</li>
-</ul>
-<p>For booking assistance, <a href="#contact">see our contact section below</a>.</p>
+<h2>Request a private ceremony service</h2>
+<p>Use the <a href="{{ url_for('booking') }}">booking inquiry form</a> to share your preferred date and requirements. Availability, location, inclusions, and price must be confirmed directly before making a commitment.</p>
 {% endblock %}

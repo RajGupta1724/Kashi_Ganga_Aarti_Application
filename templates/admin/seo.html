@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}SEO Manager | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <h1>SEO manager</h1>
+    <p>Blank fields retain the template defaults. Canonical overrides must be local paths.</p>
+    <p><a class="btn btn-outline-primary" href="/admin/seo/local-business/">Manage verified business details</a></p>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    {% for path, label in seo_paths %}
+    {% set item = overrides.get(path) %}
+    <form method="post" action="/admin/seo/" class="booking-form-wrapper mb-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <input type="hidden" name="path" value="{{ path }}" />
+      <h2>{{ label }} <small class="text-muted">{{ path }}</small></h2>
+      <label class="form-label" for="title-{{ loop.index }}">Title tag</label>
+      <input class="form-control mb-2" id="title-{{ loop.index }}" name="title" maxlength="200" value="{{ item.title if item else '' }}" />
+      <label class="form-label" for="description-{{ loop.index }}">Meta description</label>
+      <textarea class="form-control mb-2" id="description-{{ loop.index }}" name="description" maxlength="320" rows="2">{{ item.description if item else '' }}</textarea>
+      <label class="form-label" for="canonical-{{ loop.index }}">Canonical path</label>
+      <input class="form-control mb-2" id="canonical-{{ loop.index }}" name="canonical_path" maxlength="500" value="{{ item.canonical_path if item else '' }}" placeholder="{{ path }}" />
+      <div class="form-check mb-2"><input class="form-check-input" id="indexable-{{ loop.index }}" name="is_indexable" type="checkbox" {% if not item or item.is_indexable %}checked{% endif %} /><label class="form-check-label" for="indexable-{{ loop.index }}">Allow indexing</label></div>
+      <button class="btn btn-primary" type="submit">Save SEO settings</button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

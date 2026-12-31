@@ -12,7 +12,44 @@ branch_labels = None
 depends_on = None
 
 
+BASELINE_COLUMNS = {
+    "main_booking": {
+        "id", "name", "phone", "email", "event_type", "event_date", "location",
+        "message", "status", "created_at", "updated_at",
+    },
+    "main_testimonial": {
+        "id", "name", "location", "event_type", "message", "rating", "image",
+        "is_active", "created_at",
+    },
+    "main_servicereview": {
+        "id", "name", "service_type", "rating", "review", "location", "is_active",
+        "created_at",
+    },
+    "main_galleryimage": {
+        "id", "title", "image", "category", "caption", "is_active", "order", "created_at",
+    },
+}
+
+
 def upgrade():
+    inspector = sa.inspect(op.get_bind())
+    existing_tables = set(inspector.get_table_names())
+    baseline_tables = set(BASELINE_COLUMNS)
+    if baseline_tables.issubset(existing_tables):
+        for table_name, expected_columns in BASELINE_COLUMNS.items():
+            actual_columns = {column["name"] for column in inspector.get_columns(table_name)}
+            missing_columns = expected_columns - actual_columns
+            if missing_columns:
+                raise RuntimeError(
+                    f"Existing baseline table {table_name} is missing columns: {', '.join(sorted(missing_columns))}"
+                )
+        return
+    if baseline_tables.intersection(existing_tables):
+        raise RuntimeError(
+            "The database contains only part of the initial application schema. "
+            "Inspect and reconcile it before running migrations."
+        )
+
     op.create_table(
         "main_booking",
         sa.Column("id", sa.Integer(), primary_key=True),

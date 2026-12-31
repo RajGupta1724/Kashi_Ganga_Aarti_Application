@@ -8,6 +8,15 @@
       <h1>Admin Dashboard</h1>
       <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button class="btn btn-outline-danger">Logout</button></form>
     </div>
+    <p>Signed in as {{ admin_user.username }} ({{ admin_user.role }})</p>
+    <nav class="d-flex flex-wrap gap-2 mb-4" aria-label="Administration">
+      <a class="btn btn-outline-primary" href="/admin/content/">Content</a>
+      <a class="btn btn-outline-primary" href="/admin/media/">Media library</a>
+      <a class="btn btn-outline-primary" href="/admin/seo/">SEO manager</a>
+      <a class="btn btn-outline-primary" href="/admin/seo/local-business/">Local business profile</a>
+      {% if admin_role == "administrator" %}<a class="btn btn-outline-primary" href="/admin/users/">User accounts</a>{% endif %}
+    </nav>
+    {% if admin_role == "administrator" %}
     <h2>Bookings</h2>
     <div class="table-responsive mb-5">
       <table class="table table-striped">
@@ -18,12 +27,15 @@
         {% endfor %}</tbody>
       </table>
     </div>
+    {% endif %}
+    {% if admin_role == "administrator" %}
     <h2>Service Reviews</h2>
     <div class="table-responsive mb-5">
       <table class="table table-striped"><thead><tr><th>Name</th><th>Service</th><th>Rating</th><th>Location</th><th>Active</th><th>Action</th></tr></thead><tbody>
       {% for review in reviews %}<tr><td>{{ review.name }}</td><td>{{ review.service_type }}</td><td>{{ review.rating }}</td><td>{{ review.location }}</td><td>{{ review.is_active }}</td><td><form method="post" action="/admin/reviews/{{ review.id }}/toggle"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button class="btn btn-sm btn-secondary">Toggle</button></form></td></tr>{% endfor %}
       </tbody></table>
     </div>
+    {% endif %}
     <h2>Gallery</h2>
     <div class="table-responsive">
       <table class="table table-striped"><thead><tr><th>Title</th><th>Category</th><th>Order</th><th>Active</th><th>Action</th></tr></thead><tbody>

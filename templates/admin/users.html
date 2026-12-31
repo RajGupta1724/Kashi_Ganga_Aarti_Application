@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Users | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <h1>Administrator accounts</h1>
+    <p>Create individual accounts. Editors can manage content, media, and SEO; administrators also manage accounts and bookings.</p>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <div class="table-responsive mb-5">
+      <table class="table table-striped">
+        <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Active</th><th>Save</th></tr></thead>
+        <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.username }}<form id="user-update-{{ user.id }}" method="post" action="/admin/users/{{ user.id }}/update/"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /></form></td><td>{{ user.email }}</td>
+          <td>
+              <select form="user-update-{{ user.id }}" class="form-select" name="role" aria-label="Role for {{ user.username }}">
+                <option value="editor" {% if user.role == "editor" %}selected{% endif %}>Editor</option>
+                <option value="administrator" {% if user.role == "administrator" %}selected{% endif %}>Administrator</option>
+              </select>
+          </td>
+          <td><select form="user-update-{{ user.id }}" class="form-select" name="is_active" aria-label="Account status for {{ user.username }}"><option value="true" {% if user.is_active %}selected{% endif %}>Active</option><option value="false" {% if not user.is_active %}selected{% endif %}>Disabled</option></select></td>
+          <td><button form="user-update-{{ user.id }}" class="btn btn-sm btn-primary" type="submit">Save</button></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h2>Add an account</h2>
+    <form method="post" action="/admin/users/" class="booking-form-wrapper">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label class="form-label" for="username">Username</label><input class="form-control mb-3" id="username" name="username" minlength="3" maxlength="80" required />
+      <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" name="email" type="email" required />
+      <label class="form-label" for="password">Temporary password (minimum 12 characters)</label><input class="form-control mb-3" id="password" name="password" type="password" minlength="12" autocomplete="new-password" required />
+      <label class="form-label" for="role">Role</label><select class="form-select mb-3" id="role" name="role"><option value="editor">Editor</option><option value="administrator">Administrator</option></select>
+      <button class="btn-primary-custom" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

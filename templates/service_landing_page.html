@@ -7,45 +7,6 @@
 {% block og_description %}{{ meta_description }}{% endblock %}
 {% block og_image %}{{ site_origin }}/static/{{ hero_image }}{% endblock %}
 
-{% block extra_head %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Kashi Ganga",
-  "description": "{{ service_summary|e }}",
-  "url": "{{ site_origin }}{{ request.url.path }}",
-  "telephone": "{{ site_phone_primary }}",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Assi Ghat",
-    "addressLocality": "Varanasi",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "221005",
-    "addressCountry": "IN"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {% for faq in faqs %}
-    {
-      "@type": "Question",
-      "name": "{{ faq.question|e }}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{{ faq.answer|e }}"
-      }
-    }{% if not loop.last %},{% endif %}
-    {% endfor %}
-  ]
-}
-</script>
-{% endblock %}
-
 {% block content %}
 <section class="page-hero">
   <div class="page-hero-content container">
@@ -55,7 +16,7 @@
     <h1 class="page-hero-title">{{ hero_title }}</h1>
     <p class="page-hero-sub">{{ hero_subtitle }}</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('index') }}">Home</a>
       <span class="sep">/</span>
       <a href="{{ url_for('services') }}">Services</a>
       <span class="sep">/</span>

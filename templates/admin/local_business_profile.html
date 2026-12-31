@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Local Business Profile | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <h1>Local business profile</h1>
+    <p>Only enter business contact and service-area details confirmed by the owner. Marking the profile verified publishes it in site contact details and LocalBusiness structured data.</p>
+    {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/admin/seo/local-business/" class="booking-form-wrapper">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label class="form-label" for="business-name">Business name</label>
+      <input class="form-control mb-3" id="business-name" name="business_name" maxlength="200" value="{{ profile.business_name }}" required />
+
+      <label class="form-label" for="business-phone">Public phone</label>
+      <input class="form-control mb-3" id="business-phone" name="phone" maxlength="30" value="{{ profile.phone }}" placeholder="+91 12345 67890" />
+
+      <label class="form-label" for="business-email">Public email</label>
+      <input class="form-control mb-3" id="business-email" name="email" type="email" maxlength="254" value="{{ profile.email }}" />
+
+      <label class="form-label" for="street-address">Street address (optional)</label>
+      <input class="form-control mb-3" id="street-address" name="street_address" maxlength="300" value="{{ profile.street_address }}" />
+
+      <label class="form-label" for="business-city">City</label>
+      <input class="form-control mb-3" id="business-city" name="city" maxlength="120" value="{{ profile.city }}" />
+
+      <label class="form-label" for="business-region">State / region</label>
+      <input class="form-control mb-3" id="business-region" name="region" maxlength="120" value="{{ profile.region }}" />
+
+      <label class="form-label" for="business-postal-code">Postal code (optional)</label>
+      <input class="form-control mb-3" id="business-postal-code" name="postal_code" maxlength="20" value="{{ profile.postal_code }}" />
+
+      <label class="form-label" for="business-country-code">Two-letter country code</label>
+      <input class="form-control mb-3" id="business-country-code" name="country_code" maxlength="2" value="{{ profile.country_code }}" required />
+
+      <label class="form-label" for="business-service-area">Service area (optional)</label>
+      <input class="form-control mb-3" id="business-service-area" name="service_area" maxlength="200" value="{{ profile.service_area }}" />
+
+      <div class="form-check mb-3">
+        <input class="form-check-input" id="business-verified" name="is_verified" type="checkbox" {% if profile.is_verified %}checked{% endif %} />
+        <label class="form-check-label" for="business-verified">I have confirmed these details with the business owner</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Save business profile</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

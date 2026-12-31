@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Edit Content | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container" style="max-width:900px;">
+    <h1>{{ "Edit content" if entry and entry.id else "Create content" }}</h1>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    {% if publish_path %}<p>Public URL: <code>{{ publish_path }}</code></p>{% endif %}
+    <form method="post" action="{% if entry and entry.id %}/admin/content/{{ entry.id }}/edit/{% else %}/admin/content/new/{% endif %}" class="booking-form-wrapper">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label class="form-label" for="kind">Content type</label>
+      <select class="form-select mb-3" id="kind" name="kind" required>
+        {% for kind in content_kinds %}<option value="{{ kind }}" {% if entry and entry.kind == kind %}selected{% endif %}>{{ kind|capitalize }}</option>{% endfor %}
+      </select>
+      <label class="form-label" for="slug">URL slug</label><input class="form-control mb-3" id="slug" name="slug" maxlength="160" value="{{ entry.slug if entry else '' }}" required />
+      <label class="form-label" for="title">Title</label><input class="form-control mb-3" id="title" name="title" maxlength="200" value="{{ entry.title if entry else '' }}" required />
+      <label class="form-label" for="category">Category (optional)</label><input class="form-control mb-3" id="category" name="category" maxlength="100" value="{{ entry.category if entry else '' }}" />
+      <label class="form-label" for="summary">Summary</label><textarea class="form-control mb-3" id="summary" name="summary" maxlength="2000" rows="3">{{ entry.summary if entry else '' }}</textarea>
+      <label class="form-label" for="body">Body (plain text; HTML is not accepted)</label><textarea class="form-control mb-3" id="body" name="body" maxlength="100000" rows="14">{{ entry.body if entry else '' }}</textarea>
+      <label class="form-label" for="cover_media_id">Cover image</label>
+      <select class="form-select mb-3" id="cover_media_id" name="cover_media_id"><option value="">No cover image</option>{% for media in media_assets %}<option value="{{ media.id }}" {% if entry and entry.cover_media_id == media.id %}selected{% endif %}>{{ media.title }}</option>{% endfor %}</select>
+      <h2>Search and social metadata</h2>
+      <label class="form-label" for="meta_title">Title tag (optional)</label><input class="form-control mb-3" id="meta_title" name="meta_title" maxlength="200" value="{{ entry.meta_title if entry else '' }}" />
+      <label class="form-label" for="meta_description">Meta description (optional)</label><textarea class="form-control mb-3" id="meta_description" name="meta_description" maxlength="320" rows="2">{{ entry.meta_description if entry else '' }}</textarea>
+      <label class="form-label" for="canonical_path">Canonical local path (optional)</label><input class="form-control mb-3" id="canonical_path" name="canonical_path" maxlength="500" value="{{ entry.canonical_path if entry else '' }}" placeholder="/blog/example/" />
+      <div class="form-check mb-3"><input class="form-check-input" id="is_published" name="is_published" type="checkbox" {% if entry and entry.is_published %}checked{% endif %} /><label class="form-check-label" for="is_published">Publish this entry</label></div>
+      <button class="btn-primary-custom" type="submit">Save content</button>
+      <a class="btn btn-outline-secondary ms-2" href="/admin/content/">Cancel</a>
+    </form>
+  </div>
+</section>
+{% endblock %}

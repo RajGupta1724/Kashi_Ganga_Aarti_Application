@@ -1,26 +1,9 @@
 {% extends 'base.html' %}
 
 {% block title %}Book Ganga Aarti Ceremony | Varanasi Sacred Services - Kashi Ganga{% endblock %}
-{% block meta_description %}Reserve your sacred Ganga Aarti ceremony: weddings, birthdays, anniversaries, and spiritual services. Our Varanasi team responds within 24 hours to confirm your booking.{% endblock %}
+{% block meta_description %}Send an inquiry about ceremony services in Varanasi. Availability, location, and arrangements are discussed before any booking is confirmed.{% endblock %}
 {% block meta_keywords %}Book Ganga Aarti, Ceremony Booking Varanasi, Reserve Sacred Services, Wedding Booking, Spiritual Ceremony Reservation{% endblock %}
 {% block og_image %}{{ site_origin }}/static/images/wedd.jpeg{% endblock %}
-{% block extra_head %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Ganga Aarti Ceremony Booking",
-  "description": "Book authentic sacred Ganga Aarti ceremonies and spiritual services",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "Kashi Ganga",
-    "areaServed": "Varanasi"
-  },
-  "areaServed": "Varanasi, India"
-}
-</script>
-{% endblock %}
-
 {% block content %}
 
 <!-- Page Hero -->
@@ -30,9 +13,9 @@
       ðŸ“… Book Your Ceremony
     </div>
     <h1 class="page-hero-title">Submit <span>Booking Request</span></h1>
-    <p class="page-hero-sub">Fill in the details below and our team will reach out within 24 hours to confirm your sacred ceremony.</p>
+    <p class="page-hero-sub">Share your requirements. We will discuss availability and details before confirming any arrangement.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('index') }}">Home</a>
       <span class="sep">/</span>
       <span>Book Now</span>
     </nav>
@@ -213,7 +196,7 @@
             <div class="booking-step-num">2</div>
             <div>
               <div class="booking-step-title">We Contact You</div>
-              <div class="booking-step-desc">Our team will reach out within 24 hours to discuss your requirements.</div>
+              <div class="booking-step-desc">We will review your inquiry and discuss the details and availability.</div>
             </div>
           </div>
 
@@ -246,18 +229,18 @@
             <i class="fab fa-whatsapp" style="font-size:1.5rem; color:#25d366;"></i>
             <div>
               <div style="font-weight:600; font-size:0.9rem;">WhatsApp</div>
-              <div style="font-size:0.78rem; opacity:0.65;">Instant reply, available daily</div>
+              <div style="font-size:0.78rem; opacity:0.65;">Send a message about your inquiry</div>
             </div>
           </a>
 
-           <a href="tel:+919235054005"
+           <a href="tel:+{{ site_phone_link }}"
              style="display:flex; align-items:center; gap:12px; background:rgba(230,92,0,0.15); border:1px solid rgba(230,92,0,0.3); border-radius:var(--radius-md); padding:14px 16px; color:white; transition:var(--transition);"
              onmouseover="this.style.background='rgba(230,92,0,0.25)'"
              onmouseout="this.style.background='rgba(230,92,0,0.15)'">
             <i class="fas fa-phone-alt" style="font-size:1.2rem; color:var(--secondary);"></i>
             <div>
               <div style="font-weight:600; font-size:0.9rem;">Call Us</div>
-              <div style="font-size:0.78rem; opacity:0.65;">+91 92350 54005</div>
+              <div style="font-size:0.78rem; opacity:0.65;">{{ site_phone_primary }}</div>
             </div>
           </a>
         </div>
@@ -281,8 +264,8 @@
       </div>
       <div class="col-md-3 col-6 fade-in-up">
         <div style="font-size:2.5rem; margin-bottom:10px;">âš¡</div>
-        <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">24-Hour Response</div>
-        <div style="font-size:0.82rem; color:var(--text-muted);">We reply quickly</div>
+        <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">Clear Details</div>
+        <div style="font-size:0.82rem; color:var(--text-muted);">Discuss arrangements before confirmation</div>
       </div>
       <div class="col-md-3 col-6 fade-in-up">
         <div style="font-size:2.5rem; margin-bottom:10px;">âœ…</div>
@@ -291,8 +274,8 @@
       </div>
       <div class="col-md-3 col-6 fade-in-up">
         <div style="font-size:2.5rem; margin-bottom:10px;">ðŸ’¯</div>
-        <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">Satisfaction Guarantee</div>
-        <div style="font-size:0.82rem; color:var(--text-muted);">100% dedicated service</div>
+        <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">No Assumed Booking</div>
+        <div style="font-size:0.82rem; color:var(--text-muted);">An inquiry is not a confirmation</div>
       </div>
     </div>
   </div>

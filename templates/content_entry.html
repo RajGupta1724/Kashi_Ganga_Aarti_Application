@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.meta_title or entry.title }}{% endblock %}
+{% block meta_description %}{{ entry.meta_description or entry.summary }}{% endblock %}
+{% block canonical %}{{ site_origin }}{{ entry.canonical_path or request.url.path }}{% endblock %}
+{% block og_title %}{{ entry.meta_title or entry.title }}{% endblock %}
+{% block og_description %}{{ entry.meta_description or entry.summary }}{% endblock %}
+{% block og_image %}{% if cover_media %}{{ cover_media.url }}{% else %}{{ site_origin }}/static/images/hero-aarti.jpg{% endif %}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-content container">
+    {% if entry.category %}<div class="section-badge mx-auto mb-3">{{ entry.category }}</div>{% endif %}
+    <h1 class="page-hero-title">{{ entry.title }}</h1>
+    {% if entry.summary %}<p class="page-hero-sub">{{ entry.summary }}</p>{% endif %}
+  </div>
+</section>
+<article class="section-padding">
+  <div class="container" style="max-width:900px;">
+    {% if cover_media %}<img src="{{ cover_media.url }}" alt="{{ cover_media.alt_text }}" style="width:100%;max-height:520px;object-fit:cover;border-radius:16px;margin-bottom:2rem;" />{% endif %}
+    <div class="cms-body" style="white-space:pre-line;line-height:1.9;">{{ entry.body }}</div>
+    {% if entry.kind == "post" and entry.published_at %}<p class="text-muted mt-4">Published {{ entry.published_at.date() }}</p>{% endif %}
+    <p class="mt-4"><a class="btn-primary-custom" href="{{ url_for('booking') }}">Ask about a booking</a></p>
+  </div>
+</article>
+{% endblock %}

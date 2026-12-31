@@ -1,47 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Ganga Aarti Timing & Schedule | Varanasi Daily Ceremony - Kashi Ganga{% endblock %}
-{% block meta_description %}Ganga Aarti timings in Varanasi: Morning aarti at 5:00 AM, Evening ceremony 6:00-7:30 PM depending on season. Plan your visit to the holy ghats.{% endblock %}
-{% block meta_keywords %}Ganga Aarti Timing, Varanasi Aarti Schedule, Ceremony Hours, Daily Spiritual Rituals, Best Time Visit Varanasi, Ghat Timings{% endblock %}
+{% block title %}Ganga Aarti Timing & Visit Planning | Kashi Ganga{% endblock %}
+{% block meta_description %}Ganga Aarti schedules and visitor access can change. Check with local organizers before travel; this page does not publish an unverified fixed timetable.{% endblock %}
+{% block meta_keywords %}Ganga Aarti Timing, Varanasi Aarti Schedule, Ghat Visit Planning{% endblock %}
 {% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}
-{% block extra_head %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Event",
-  "name": "Ganga Aarti Ceremony",
-  "description": "Daily sacred Ganga Aarti ceremony performed at Varanasi ghats",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "location": {
-    "@type": "Place",
-    "name": "Varanasi Ghats",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Varanasi",
-      "addressRegion": "Uttar Pradesh",
-      "addressCountry": "IN"
-    }
-  },
-  "startDate": "2026-01-01T05:00:00",
-  "endDate": "2026-12-31T19:00:00",
-  "recurrenceRule": "FREQ=DAILY",
-  "offers": {"@type": "Offer", "url": "{{ site_origin }}/ganga-aarti-booking/", "price": "0", "priceCurrency": "INR"}
-}
-</script>
-{% endblock %}
 {% block content %}
-<h1>Kashi Ganga Aarti Timing</h1>
-<p>Discover the exact timings for the mesmerizing Ganga Aarti in Varanasi. Plan your visit to witness this spiritual spectacle at the right moment.</p>
-<h2>Ganga Aarti Timings (2026)</h2>
+<h1>Ganga Aarti Timing & Visit Planning</h1>
+<p>Public ceremony schedules, access arrangements, and local conditions may change. We do not publish a fixed timetable here because we do not control or independently verify public event schedules.</p>
+<h2>Before you travel</h2>
 <ul>
-  <li><strong>Summer (Aprilâ€“October):</strong> 6:30 PM â€“ 7:30 PM</li>
-  <li><strong>Winter (Novemberâ€“March):</strong> 6:00 PM â€“ 7:00 PM</li>
+  <li>Confirm the current event time and visitor access with the local organizer or at the venue.</li>
+  <li>Ask about temporary changes for weather, festivals, crowd management, or other local conditions.</li>
+  <li>Plan travel and arrival time using current local guidance rather than an old online schedule.</li>
 </ul>
-<h3>Morning Aarti</h3>
-<p>Starts at 5:00 AM daily at Dashashwamedh Ghat and Assi Ghat.</p>
-<h3>Evening Aarti</h3>
-<p>Begins at sunset, usually between 6:00â€“7:00 PM depending on the season.</p>
-<h2>Best Time to Visit</h2>
-<p>Arrive at least 45 minutes early for the best view. Weekends and festivals are more crowded.</p>
-<p>For more details or to book your spot, <a href="/ganga-aarti-booking">click here</a>.</p>
+<h2>Public ceremony or private ceremony inquiry?</h2>
+<p>This website's booking form is an inquiry about the services described here. It is not an official ticketing channel for public Ganga Aarti events and does not reserve public seating.</p>
+<p>For a ceremony-service inquiry, <a href="{{ url_for('booking') }}">contact Kashi Ganga</a>. Any date, location, and arrangement must be discussed and confirmed separately.</p>
 {% endblock %}

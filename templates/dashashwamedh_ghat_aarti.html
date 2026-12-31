@@ -1,40 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Dashashwamedh Ghat Aarti | Historic Varanasi Ceremony - Kashi Ganga{% endblock %}
-{% block meta_description %}Experience the legendary Ganga Aarti at Dashashwamedh Ghat, Varanasi's most sacred riverfront. Learn the history and reserve your seat for this spiritual spectacle.{% endblock %}
-{% block meta_keywords %}Dashashwamedh Ghat, Varanasi Aarti, Sacred Ceremony, Historic Ghat, Vedic Rituals, Spiritual Experience, Ganga Worship{% endblock %}
+{% block title %}Dashashwamedh Ghat Aarti Visit Guide | Kashi Ganga{% endblock %}
+{% block meta_description %}Plan a visit to the Ganga Aarti at Dashashwamedh Ghat and verify current schedules, access, seating, and travel details locally.{% endblock %}
+{% block meta_keywords %}Dashashwamedh Ghat Aarti, Varanasi Visit Guide, Ganga Aarti Planning{% endblock %}
 {% block og_image %}{{ site_origin }}/static/images/aarti.jpeg{% endblock %}
-{% block extra_head %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LandmarksOrHistoricalBuildings",
-  "name": "Dashashwamedh Ghat",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Dashashwamedh Ghat",
-    "addressLocality": "Varanasi",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "221001",
-    "addressCountry": "IN"
-  },
-  "description": "One of the oldest and most significant ghats in Varanasi, famous for the daily Ganga Aarti ceremony",
-  "url": "{{ site_origin }}/dashashwamedh-ghat-aarti/",
-  "image": "{{ site_origin }}/static/images/aarti.jpeg"
-}
-</script>
-{% endblock %}
 {% block content %}
-<h1>Dashashwamedh Ghat Aarti</h1>
-<p>Learn about the legendary Ganga Aarti at Dashashwamedh Ghat, Varanasiâ€™s most iconic riverfront.</p>
-<h2>History of Dashashwamedh Ghat</h2>
-<p>Dashashwamedh Ghat is one of the oldest and most significant ghats in Varanasi, believed to be created by Lord Brahma to welcome Lord Shiva. The name means â€œthe ghat of ten sacrificed horses.â€</p>
-<h2>Importance of the Aarti</h2>
-<p>The evening Ganga Aarti here is a grand spiritual event, attracting thousands of devotees and tourists daily. Priests perform rituals with lamps, incense, and chanting, creating a mesmerizing atmosphere.</p>
-<h2>What to Expect</h2>
+<h1>Dashashwamedh Ghat Aarti Visit Guide</h1>
+<p>This page offers general planning guidance for visitors considering a Ganga Aarti at Dashashwamedh Ghat. Kashi Ganga does not operate the public ceremony or issue its tickets.</p>
+<h2>Check details before your visit</h2>
 <ul>
-  <li>Vibrant rituals with music and fire</li>
-  <li>Spiritual ambiance and crowd energy</li>
-  <li>Best views from boats or front row seats</li>
+  <li>Confirm the current event schedule and public access with local organizers or at the venue.</li>
+  <li>Verify any boat, seat, fee, or payment arrangements directly with the provider.</li>
+  <li>Allow for changes caused by weather, festivals, or local crowd management.</li>
 </ul>
-<p>For a complete experience, <a href="/ganga-aarti-booking">book your seat here</a> or <a href="/kashi-ganga-aarti-timing">check the timings</a>.</p>
+<p>Read our <a href="{{ url_for('kashi_ganga_aarti_timing') }}">timing and visit-planning guidance</a>, or <a href="{{ url_for('booking') }}">send a private ceremony inquiry</a>.</p>
 {% endblock %}

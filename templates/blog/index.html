@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Kashi Ganga Blog | Varanasi Ceremony Guides{% endblock %}
+{% block meta_description %}Guides and information for planning a Ganga Aarti visit or ceremony in Varanasi.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="page-hero-content container"><h1 class="page-hero-title">Guides and stories</h1><p class="page-hero-sub">Helpful, reviewed information for your Varanasi visit.</p></div></section>
+<section class="section-padding"><div class="container"><div class="row g-4">
+  {% for entry in entries %}
+  <div class="col-md-6 col-lg-4"><article class="service-card h-100">
+    {% set cover = media_by_entry.get(entry.id) %}
+    {% if cover %}<img src="{{ cover.url }}" alt="{{ cover.alt_text }}" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;" />{% endif %}
+    <div class="service-card-body">
+      {% if entry.category %}<p class="section-badge">{{ entry.category }}</p>{% endif %}
+      <h2 class="service-card-title"><a href="/blog/{{ entry.slug }}/">{{ entry.title }}</a></h2>
+      <p class="service-card-text">{{ entry.summary }}</p>
+      <a href="/blog/{{ entry.slug }}/">Read guide</a>
+    </div>
+  </article></div>
+  {% else %}<p>New guides will appear here after editorial review.</p>{% endfor %}
+</div></div></section>
+{% endblock %}

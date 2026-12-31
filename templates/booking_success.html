@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 
-{% block title %}Booking Confirmed â€” Thank You | Kashi Ganga{% endblock %}
-{% block meta_description %}Your Ganga Aarti ceremony is confirmed! We've received your booking request. Our team will contact you within 24 hours.{% endblock %}
-{% block meta_keywords %}Booking Confirmation, Ceremony Confirmed, Booking Success, Reservation, Appointment Confirmed{% endblock %}
+{% block title %}Inquiry Received | Kashi Ganga{% endblock %}
+{% block meta_description %}Your ceremony inquiry was received. The request is not a confirmed booking; arrangements are subject to follow-up and availability.{% endblock %}
+{% block meta_keywords %}Ceremony Inquiry, Ganga Aarti Services, Varanasi{% endblock %}
 
 {% block content %}
 
@@ -16,14 +16,13 @@
         Your booking request has been submitted successfully.
       </p>
       <p style="font-size:0.92rem; color:var(--text-muted); max-width:420px; margin:0 auto 30px;">
-        Our team will review your request and contact you within <strong style="color:var(--primary);">24 hours</strong>
-        to confirm your sacred ceremony details.
+        Your request is not a confirmed booking. Availability, location, and arrangements must be discussed and confirmed separately.
       </p>
 
       <div style="background:var(--bg-light); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px; margin-bottom:30px;">
         <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
-          <i class="fas fa-envelope" style="color:var(--primary); margin-right:8px;"></i>
-          A confirmation will be sent to your email address once the booking is confirmed.
+          <i class="fas fa-info-circle" style="color:var(--primary); margin-right:8px;"></i>
+          This form records an inquiry; it does not reserve public ceremony seating or guarantee availability.
         </p>
       </div>
 
@@ -42,7 +41,7 @@
       </a>
 
       <br />
-      <a href="{{ url_for('home') }}" class="btn-outline-custom mt-2 justify-content-center">
+      <a href="{{ url_for('index') }}" class="btn-outline-custom mt-2 justify-content-center">
         <i class="fas fa-home"></i> Return to Home
       </a>
     </div>

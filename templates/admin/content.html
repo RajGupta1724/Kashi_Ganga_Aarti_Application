@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Content Manager | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div><h1>Content manager</h1><p>Pages, services, and blog posts</p></div>
+      <a class="btn-primary-custom" href="{{ url_for('admin_content_new') }}">Create content</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Title</th><th>Type</th><th>Slug</th><th>Status</th><th>Public path</th><th></th></tr></thead>
+        <tbody>
+        {% for entry in entries %}
+        <tr>
+          <td>{{ entry.title }}</td><td>{{ entry.kind }}</td><td>{{ entry.slug }}</td>
+          <td>{{ "Published" if entry.is_published else "Draft" }}</td>
+          <td>{% if entry.is_published %}<a href="{{ content_path(entry) }}">{{ content_path(entry) }}</a>{% else %}Not public{% endif %}</td>
+          <td><a class="btn btn-sm btn-outline-primary" href="/admin/content/{{ entry.id }}/edit/">Edit</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No content has been added.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

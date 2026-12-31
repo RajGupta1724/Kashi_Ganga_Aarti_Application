@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Media Library | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <h1>Media library</h1>
+    <p>Images and videos are stored with the configured Cloudinary account. Image uploads enter the gallery as inactive until an administrator publishes them.</p>
+    {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+    <form method="post" action="/admin/media/upload/" enctype="multipart/form-data" class="booking-form-wrapper mb-5">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <label class="form-label" for="file">Image or video (25 MB maximum)</label><input class="form-control mb-3" id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required />
+      <label class="form-label" for="title">Title</label><input class="form-control mb-3" id="title" name="title" maxlength="200" required />
+      <label class="form-label" for="alt_text">Alt text / description</label><input class="form-control mb-3" id="alt_text" name="alt_text" maxlength="300" />
+      <label class="form-label" for="category">Gallery category (images)</label><select class="form-select mb-3" id="category" name="category">{% for value, label in [('wedding','Wedding'),('birthday','Birthday'),('anniversary','Anniversary'),('ceremony','Ceremony'),('ganga_aarti','Ganga Aarti'),('other','Other')] %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+      <button class="btn-primary-custom" type="submit">Upload media</button>
+    </form>
+    <div class="row g-4">
+      {% for media in media_assets %}
+      <div class="col-md-6 col-lg-4">
+        <article class="feature-box h-100">
+          {% if media.resource_type == "image" %}<img src="{{ media.url }}" alt="{{ media.alt_text }}" loading="lazy" style="width:100%;max-height:240px;object-fit:cover;" />
+          {% else %}<video src="{{ media.url }}" controls preload="metadata" style="width:100%;max-height:240px;"></video>{% endif %}
+          <h2 class="h5 mt-3">{{ media.title }}</h2><p>{{ media.resource_type }} · {{ media.created_at }}</p>
+          <form method="post" action="/admin/media/{{ media.id }}/delete/">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            {% if admin_user.role == "administrator" %}<button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Delete this media from storage?')">Delete</button>{% endif %}
+          </form>
+        </article>
+      </div>
+      {% else %}<p>No uploaded media yet.</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
