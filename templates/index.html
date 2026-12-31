@@ -1,21 +1,20 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block title %}Ganga Aarti Booking in Varanasi | Wedding, Birthday &amp; Special Events{% endblock %}
 {% block meta_description %}Book private Ganga Aarti in Varanasi for weddings, birthdays, anniversaries, family functions, and special occasions. Professional arrangements at Assi Ghat and Dashashwamedh Ghat.{% endblock %}
 {% block meta_keywords %}Ganga Aarti Booking Varanasi, Wedding Ganga Aarti, Birthday Ganga Aarti, Private Ganga Aarti, Assi Ghat Ganga Aarti{% endblock %}
 {% block og_title %}Ganga Aarti Booking in Varanasi | Wedding, Birthday &amp; Special Events{% endblock %}
 {% block og_description %}Book private Ganga Aarti in Varanasi for weddings, birthdays, anniversaries, family functions, and special occasions. Professional arrangements at Assi Ghat and Dashashwamedh Ghat.{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-aarti.jpg' %}{% endblock %}
-{% block canonical %}{{ request.scheme }}://{{ request.get_host }}/{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}
+{% block canonical %}{{ site_origin }}/{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Kashi Ganga",
-  "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-aarti.jpg' %}",
-  "url": "{{ request.scheme }}://{{ request.get_host }}/",
+  "image": "{{ site_origin }}/static/images/hero-aarti.jpg",
+  "url": "{{ site_origin }}/",
   "telephone": "+91 92350 54005",
   "email": "rajgupta1782005@gmail.com",
   "address": {
@@ -36,12 +35,12 @@
 {% block content %}
 
 <!-- ============================================================
-     HERO SECTION — Matching the Sacred Ceremony Design
+     HERO SECTION â€” Matching the Sacred Ceremony Design
 ============================================================ -->
 <section class="hero-section" id="hero">
 
   <!-- Background Image -->
-  <div class="hero-bg" style="background-image: url('{% static 'images/hero-aarti.jpg' %}');"></div>
+  <div class="hero-bg" style="background-image: url('/static/images/hero-aarti.jpg');"></div>
 
   <!-- Gradient Overlay -->
   <div class="hero-overlay"></div>
@@ -50,7 +49,7 @@
   <div class="hero-content">
     <!-- Sacred badge line -->
     <div class="hero-badge">
-      🙏 &nbsp; Sacred Ceremonies &amp; Devotional Services
+      ðŸ™ &nbsp; Sacred Ceremonies &amp; Devotional Services
     </div>
 
     <!-- Main Heading -->
@@ -65,13 +64,13 @@
 
     <!-- CTA Buttons -->
     <div class="hero-buttons">
-      <a href="{% url 'services' %}" class="btn-primary-custom">
+      <a href="{{ url_for('services') }}" class="btn-primary-custom">
         <i class="fas fa-hands-praying"></i> Explore Our Services
       </a>
-      <a href="{% url 'wedding_ganga_aarti' %}" class="btn-outline-custom">
+      <a href="{{ url_for('wedding_ganga_aarti') }}" class="btn-outline-custom">
         <i class="fas fa-heart"></i> Wedding Aarti
       </a>
-      <a href="{% url 'booking' %}" class="btn-outline-custom">
+      <a href="{{ url_for('booking') }}" class="btn-outline-custom">
         <i class="fas fa-calendar-check"></i> Book Now
       </a>
     </div>
@@ -79,7 +78,7 @@
 
   <!-- Scroll indicator -->
   <div class="hero-scroll-indicator" onclick="document.getElementById('services-preview').scrollIntoView({behavior:'smooth'})">
-    🪔
+    ðŸª”
   </div>
 
   <!-- Stats bar -->
@@ -106,7 +105,7 @@
         </div>
         <div class="col-3">
           <div class="hero-stat-item">
-            <span class="hero-stat-number">4.9★</span>
+            <span class="hero-stat-number">4.9â˜…</span>
             <span class="hero-stat-label">Rating</span>
           </div>
         </div>
@@ -123,7 +122,7 @@
   <div class="container">
 
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">🪔 Our Sacred Services</div>
+      <div class="section-badge">ðŸª” Our Sacred Services</div>
       <h2 class="section-title">Ceremonies for Every <span>Sacred Occasion</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">
@@ -137,7 +136,7 @@
       <div class="col-lg-3 col-md-6">
         <div class="service-card h-100 fade-in-up">
           <div class="service-card-image" style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 180px; display:flex; align-items:center; justify-content:center; background: #fff; position:relative;">
-            <img src="{% static 'images/wedding.jpeg' %}" alt="Wedding Ganga Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+            <img src="/static/images/wedding.jpeg" alt="Wedding Ganga Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
             <span class="service-card-badge">Popular</span>
           </div>
           <div class="service-card-body">
@@ -149,7 +148,7 @@
               <li>Photography permitted</li>
               <li>Customizable duration</li>
             </ul>
-            <a href="{% url 'wedding_ganga_aarti' %}" class="btn-primary-custom w-100 justify-content-center">View Wedding Page</a>
+            <a href="{{ url_for('wedding_ganga_aarti') }}" class="btn-primary-custom w-100 justify-content-center">View Wedding Page</a>
           </div>
         </div>
       </div>
@@ -158,7 +157,7 @@
       <div class="col-lg-3 col-md-6">
         <div class="service-card h-100 fade-in-up">
           <div class="service-card-image" style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 180px; display:flex; align-items:center; justify-content:center; background: #fff; position:relative;">
-            <img src="{% static 'images/aarti.jpeg' %}" alt="Birthday Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+            <img src="/static/images/aarti.jpeg" alt="Birthday Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
           </div>
           <div class="service-card-body">
             <h3 class="service-card-title">Birthday Aarti</h3>
@@ -169,7 +168,7 @@
               <li>Prasad distribution</li>
               <li>Suitable for all ages</li>
             </ul>
-            <a href="{% url 'birthday_ganga_aarti' %}" class="btn-primary-custom w-100 justify-content-center">View Birthday Page</a>
+            <a href="{{ url_for('birthday_ganga_aarti') }}" class="btn-primary-custom w-100 justify-content-center">View Birthday Page</a>
           </div>
         </div>
       </div>
@@ -178,7 +177,7 @@
       <div class="col-lg-3 col-md-6">
         <div class="service-card h-100 fade-in-up">
           <div class="service-card-image" style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 180px; display:flex; align-items:center; justify-content:center; background: #fff; position:relative;">
-            <img src="{% static 'images/wedd.jpeg' %}" alt="Anniversary Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+            <img src="/static/images/wedd.jpeg" alt="Anniversary Aarti ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
             <span class="service-card-badge" style="background: var(--primary); color: white;">Special</span>
           </div>
           <div class="service-card-body">
@@ -190,7 +189,7 @@
               <li>Sacred vow renewal</li>
               <li>Memorable experience</li>
             </ul>
-            <a href="{% url 'anniversary_ganga_aarti' %}" class="btn-primary-custom w-100 justify-content-center">View Anniversary Page</a>
+            <a href="{{ url_for('anniversary_ganga_aarti') }}" class="btn-primary-custom w-100 justify-content-center">View Anniversary Page</a>
           </div>
         </div>
       </div>
@@ -199,7 +198,7 @@
       <div class="col-lg-3 col-md-6">
         <div class="service-card h-100 fade-in-up">
           <div class="service-card-image" style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 180px; display:flex; align-items:center; justify-content:center; background: #fff; position:relative;">
-            <img src="{% static 'images/aarti2.jpeg' %}" alt="Spiritual ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+            <img src="/static/images/aarti2.jpeg" alt="Spiritual ceremony" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
           </div>
           <div class="service-card-body">
             <h3 class="service-card-title">Spiritual Ceremonies</h3>
@@ -210,14 +209,14 @@
               <li>Samagri provided</li>
               <li>At your venue too</li>
             </ul>
-            <a href="{% url 'private_ganga_aarti' %}" class="btn-primary-custom w-100 justify-content-center">View Private Page</a>
+            <a href="{{ url_for('private_ganga_aarti') }}" class="btn-primary-custom w-100 justify-content-center">View Private Page</a>
           </div>
         </div>
       </div>
     </div>
 
     <div class="text-center mt-5 fade-in-up">
-      <a href="{% url 'services' %}" class="btn-outline-custom">
+      <a href="{{ url_for('services') }}" class="btn-outline-custom">
         <i class="fas fa-arrow-right"></i> View All Services
       </a>
     </div>
@@ -232,7 +231,7 @@
   <div class="container">
     <div class="row g-5 align-items-start">
       <div class="col-lg-7 fade-in-up">
-        <div class="section-badge">🔎 Dedicated Landing Pages</div>
+        <div class="section-badge">ðŸ”Ž Dedicated Landing Pages</div>
         <h2 class="section-title">Separate Pages for Each <span>Special Occasion</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:16px;">
@@ -245,16 +244,16 @@
           If someone searches for Wedding Ganga Aarti in Varanasi, they should land on a page written for that ceremony. If they want a birthday blessing or a quiet private ritual, they should land on a page that speaks directly to that need.
         </p>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'wedding_ganga_aarti' %}" class="btn-primary-custom">Wedding Ganga Aarti</a>
-          <a href="{% url 'birthday_ganga_aarti' %}" class="btn-outline-custom">Birthday Ganga Aarti</a>
-          <a href="{% url 'anniversary_ganga_aarti' %}" class="btn-outline-custom">Anniversary Ganga Aarti</a>
-          <a href="{% url 'private_ganga_aarti' %}" class="btn-outline-custom">Private Ganga Aarti</a>
-          <a href="{% url 'corporate_ganga_aarti' %}" class="btn-outline-custom">Corporate Ganga Aarti</a>
+          <a href="{{ url_for('wedding_ganga_aarti') }}" class="btn-primary-custom">Wedding Ganga Aarti</a>
+          <a href="{{ url_for('birthday_ganga_aarti') }}" class="btn-outline-custom">Birthday Ganga Aarti</a>
+          <a href="{{ url_for('anniversary_ganga_aarti') }}" class="btn-outline-custom">Anniversary Ganga Aarti</a>
+          <a href="{{ url_for('private_ganga_aarti') }}" class="btn-outline-custom">Private Ganga Aarti</a>
+          <a href="{{ url_for('corporate_ganga_aarti') }}" class="btn-outline-custom">Corporate Ganga Aarti</a>
         </div>
       </div>
       <div class="col-lg-5 fade-in-up">
         <div class="feature-box h-100">
-          <span class="feature-box-icon">📚</span>
+          <span class="feature-box-icon">ðŸ“š</span>
           <h3 class="feature-box-title">What Search Engines Prefer</h3>
           <p class="feature-box-text">Clear titles, one H1 per page, descriptive headings, internal links, and meaningful page copy help your site rank for the right local searches.</p>
           <ul class="service-card-features mt-3">
@@ -278,7 +277,7 @@
 
     <div class="section-header center text-center fade-in-up">
       <div class="section-badge" style="background:rgba(249,183,51,0.12); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-        ✦ Why Choose Us
+        âœ¦ Why Choose Us
       </div>
       <h2 class="section-title" style="color:white;">The Kashi Ganga <span style="color:var(--secondary);">Difference</span></h2>
       <div class="section-divider mx-auto"></div>
@@ -291,56 +290,56 @@
     <div class="row g-4">
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">🏛️</span>
+          <span class="feature-box-icon">ðŸ›ï¸</span>
           <h4 class="feature-box-title">15+ Years of Tradition</h4>
           <p class="feature-box-text">Over a decade and a half of conducting sacred ceremonies at the most revered ghats of Varanasi.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">📿</span>
+          <span class="feature-box-icon">ðŸ“¿</span>
           <h4 class="feature-box-title">Authentic Vedic Rituals</h4>
           <p class="feature-box-text">Ceremonies performed strictly following traditional Vedic scriptures and time-tested rituals.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">🙏</span>
+          <span class="feature-box-icon">ðŸ™</span>
           <h4 class="feature-box-title">Experienced Priests</h4>
           <p class="feature-box-text">Our priests are well-versed in multiple rituals and maintain the sanctity of every ceremony.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">📅</span>
+          <span class="feature-box-icon">ðŸ“…</span>
           <h4 class="feature-box-title">Flexible Scheduling</h4>
-          <p class="feature-box-text">Early morning to evening, on any auspicious date — we work around your preferred timing.</p>
+          <p class="feature-box-text">Early morning to evening, on any auspicious date â€” we work around your preferred timing.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">📸</span>
+          <span class="feature-box-icon">ðŸ“¸</span>
           <h4 class="feature-box-title">Photography Friendly</h4>
           <p class="feature-box-text">Capture every divine moment. Our ceremonies are designed to be visually and spiritually beautiful.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">🌸</span>
+          <span class="feature-box-icon">ðŸŒ¸</span>
           <h4 class="feature-box-title">Complete Arrangements</h4>
-          <p class="feature-box-text">From flowers to diyas and prasad — we handle all ritual materials so you can focus on the moment.</p>
+          <p class="feature-box-text">From flowers to diyas and prasad â€” we handle all ritual materials so you can focus on the moment.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">🗺️</span>
+          <span class="feature-box-icon">ðŸ—ºï¸</span>
           <h4 class="feature-box-title">On-Site or Destination</h4>
-          <p class="feature-box-text">At the sacred ghats of Varanasi or at your requested venue — we travel to bring the divine to you.</p>
+          <p class="feature-box-text">At the sacred ghats of Varanasi or at your requested venue â€” we travel to bring the divine to you.</p>
         </div>
       </div>
       <div class="col-lg-3 col-md-6">
         <div class="feature-box fade-in-up">
-          <span class="feature-box-icon">💬</span>
+          <span class="feature-box-icon">ðŸ’¬</span>
           <h4 class="feature-box-title">24/7 WhatsApp Support</h4>
           <p class="feature-box-text">Have a question at any hour? Reach us instantly on WhatsApp for quick and helpful responses.</p>
         </div>
@@ -356,7 +355,7 @@
 <section class="section-padding" style="background:#fff;">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">❓ Frequently Asked Questions</div>
+      <div class="section-badge">â“ Frequently Asked Questions</div>
       <h2 class="section-title">Questions About <span>Booking Ganga Aarti</span></h2>
       <div class="section-divider mx-auto"></div>
     </div>
@@ -410,7 +409,7 @@
   <div class="container">
 
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">📸 Sacred Moments</div>
+      <div class="section-badge">ðŸ“¸ Sacred Moments</div>
       <h2 class="section-title">A Glimpse of <span>Divine Ceremonies</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Each ceremony is a unique, sacred story. Explore the visual journey of devotion and grace.</p>
@@ -432,35 +431,35 @@
     <!-- Show the same ceremony images used on the gallery page -->
     <div class="gallery-grid fade-in-up">
       <div class="gallery-item">
-        <img src="{% static 'images/wedd.jpeg' %}" alt="Wedding Ceremony" loading="lazy" />
+        <img src="/static/images/wedd.jpeg" alt="Wedding Ceremony" loading="lazy" />
         <div class="gallery-item-overlay">
           <i class="fas fa-expand-alt"></i>
           <span>Wedding Ceremony</span>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="{% static 'images/wedding.jpeg' %}" alt="Wedding Rituals" loading="lazy" />
+        <img src="/static/images/wedding.jpeg" alt="Wedding Rituals" loading="lazy" />
         <div class="gallery-item-overlay">
           <i class="fas fa-expand-alt"></i>
           <span>Wedding Rituals</span>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="{% static 'images/aarti.jpeg' %}" alt="Ganga Aarti" loading="lazy" />
+        <img src="/static/images/aarti.jpeg" alt="Ganga Aarti" loading="lazy" />
         <div class="gallery-item-overlay">
           <i class="fas fa-expand-alt"></i>
           <span>Ganga Aarti</span>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="{% static 'images/aarti2.jpeg' %}" alt="Evening Aarti" loading="lazy" />
+        <img src="/static/images/aarti2.jpeg" alt="Evening Aarti" loading="lazy" />
         <div class="gallery-item-overlay">
           <i class="fas fa-expand-alt"></i>
           <span>Evening Aarti</span>
         </div>
       </div>
       <div class="gallery-item">
-        <img src="{% static 'images/hero-aarti.jpg' %}" alt="Hero Aarti" loading="lazy" />
+        <img src="/static/images/hero-aarti.jpg" alt="Hero Aarti" loading="lazy" />
         <div class="gallery-item-overlay">
           <i class="fas fa-expand-alt"></i>
           <span>Hero Aarti</span>
@@ -470,7 +469,7 @@
     {% endif %}
 
     <div class="text-center mt-5 fade-in-up">
-      <a href="{% url 'gallery' %}" class="btn-primary-custom">
+      <a href="{{ url_for('gallery') }}" class="btn-primary-custom">
         <i class="fas fa-images"></i> View Full Gallery
       </a>
     </div>
@@ -485,7 +484,7 @@
   <div class="container">
 
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">💛 Testimonials</div>
+      <div class="section-badge">ðŸ’› Testimonials</div>
       <h2 class="section-title">Blessings Shared by <span>Devotees</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Hear from our blessed families who experienced the divine grace of Ganga Aarti.</p>
@@ -497,8 +496,8 @@
       <div class="col-lg-4 col-md-6">
         <div class="testimonial-card fade-in-up">
           <div class="testimonial-stars">
-            {% for i in "12345"|make_list %}
-              {% if forloop.counter <= t.rating %}
+            {% for i in range(5) %}
+              {% if loop.index <= t.rating %}
                 <i class="fas fa-star"></i>
               {% else %}
                 <i class="far fa-star"></i>
@@ -510,11 +509,11 @@
             {% if t.image %}
               <img src="{{ t.image.url }}" alt="{{ t.name }}" class="testimonial-author-img" />
             {% else %}
-              <div class="testimonial-author-avatar">{{ t.name|first }}</div>
+              <div class="testimonial-author-avatar">{{ t.name[0] }}</div>
             {% endif %}
             <div>
               <div class="testimonial-author-name">{{ t.name }}</div>
-              <div class="testimonial-author-event">{{ t.event_type }}{% if t.location %} · {{ t.location }}{% endif %}</div>
+              <div class="testimonial-author-event">{{ t.event_type }}{% if t.location %} Â· {{ t.location }}{% endif %}</div>
             </div>
           </div>
         </div>
@@ -532,7 +531,7 @@
             <div class="testimonial-author-avatar">P</div>
             <div>
               <div class="testimonial-author-name">Priya Sharma</div>
-              <div class="testimonial-author-event">Wedding Aarti · Jaipur</div>
+              <div class="testimonial-author-event">Wedding Aarti Â· Jaipur</div>
             </div>
           </div>
         </div>
@@ -545,7 +544,7 @@
             <div class="testimonial-author-avatar">R</div>
             <div>
               <div class="testimonial-author-name">Rahul &amp; Anjali</div>
-              <div class="testimonial-author-event">Anniversary Aarti · Delhi</div>
+              <div class="testimonial-author-event">Anniversary Aarti Â· Delhi</div>
             </div>
           </div>
         </div>
@@ -558,7 +557,7 @@
             <div class="testimonial-author-avatar">S</div>
             <div>
               <div class="testimonial-author-name">Suresh Patel</div>
-              <div class="testimonial-author-event">Birthday Aarti · Mumbai</div>
+              <div class="testimonial-author-event">Birthday Aarti Â· Mumbai</div>
             </div>
           </div>
         </div>
@@ -571,10 +570,10 @@
 
 <section class="section-padding" style="background: #fff;">
   <div class="container text-center">
-    <div class="section-badge">⭐ Visitor Ratings</div>
+    <div class="section-badge">â­ Visitor Ratings</div>
     <h2 class="section-title">Read and share <span>visitor feedback</span></h2>
     <p class="section-subtitle">Visit the dedicated ratings page to see submitted reviews and add your own rating.</p>
-    <a href="{% url 'ratings' %}" class="btn-primary-custom">
+    <a href="{{ url_for('ratings') }}" class="btn-primary-custom">
       <i class="fas fa-star"></i> Open Ratings Page
     </a>
   </div>
@@ -588,7 +587,7 @@
   <div class="container text-center position-relative" style="z-index:1;">
     <div class="fade-in-up">
       <p class="mb-2" style="color:rgba(255,255,255,0.8); font-size:0.9rem; letter-spacing:3px; text-transform:uppercase; font-family:var(--font-accent);">
-        ✦ &nbsp; Begin Your Sacred Journey &nbsp; ✦
+        âœ¦ &nbsp; Begin Your Sacred Journey &nbsp; âœ¦
       </p>
       <h2 class="section-title" style="color:white; font-size:clamp(2rem,5vw,3rem);">
         Ready to Experience the <br>Divine Grace of Ganga Aarti?
@@ -598,7 +597,7 @@
         confirm your sacred ceremony.
       </p>
       <div class="d-flex gap-3 justify-content-center flex-wrap">
-        <a href="{% url 'booking' %}" class="btn-outline-custom" style="border-color:white; color:white;">
+        <a href="{{ url_for('booking') }}" class="btn-outline-custom" style="border-color:white; color:white;">
           <i class="fas fa-calendar-alt"></i> Book a Ceremony
         </a>
         <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20I%20want%20to%20book%20a%20Ganga%20Aarti%20ceremony.%20Please%20guide%20me."
@@ -619,8 +618,8 @@
   <div class="container">
 
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">📍 Find Us</div>
-      <h2 class="section-title">Sacred Location — <span>Varanasi Ghats</span></h2>
+      <div class="section-badge">ðŸ“ Find Us</div>
+      <h2 class="section-title">Sacred Location â€” <span>Varanasi Ghats</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Located at the most sacred ghats on the banks of the holy Ganga in Varanasi (Kashi).</p>
     </div>
@@ -672,7 +671,7 @@
             <div class="map-info-icon"><i class="fas fa-clock"></i></div>
             <div class="map-info-content">
               <strong>Ceremony Timings</strong>
-              <span>Early Morning (5–7 AM), Evening (6–8 PM)</span>
+              <span>Early Morning (5â€“7 AM), Evening (6â€“8 PM)</span>
             </div>
           </div>
 
@@ -680,11 +679,11 @@
             <div class="map-info-icon"><i class="fas fa-calendar-check"></i></div>
             <div class="map-info-content">
               <strong>Availability</strong>
-              <span>All 7 days — year round</span>
+              <span>All 7 days â€” year round</span>
             </div>
           </div>
 
-          <a href="{% url 'booking' %}" class="btn-primary-custom w-100 justify-content-center mt-4">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom w-100 justify-content-center mt-4">
             <i class="fas fa-hands-praying"></i> Book a Ceremony
           </a>
         </div>
@@ -699,17 +698,17 @@
 <section class="section-padding bg-light-custom">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">🔗 References & Useful Links</div>
+      <div class="section-badge">ðŸ”— References & Useful Links</div>
       <h2 class="section-title">Learn More About <span>Ganga Aarti & Varanasi</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Explore these trusted resources for more information on the spiritual and cultural significance of Ganga Aarti and Varanasi.</p>
     </div>
     <ul class="useful-links-list" style="max-width:600px;margin:0 auto 32px;list-style:disc inside;">
-      <li><a href="https://en.wikipedia.org/wiki/Ganga_Aarti" target="_blank" rel="noopener nofollow">Ganga Aarti – Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Ganga_Aarti" target="_blank" rel="noopener nofollow">Ganga Aarti â€“ Wikipedia</a></li>
       <li><a href="https://www.varanasi.nic.in/" target="_blank" rel="noopener nofollow">Official Varanasi District Website</a></li>
-      <li><a href="https://www.incredibleindia.org/content/incredible-india-v2/en/destinations/varanasi.html" target="_blank" rel="noopener nofollow">Incredible India – Varanasi</a></li>
+      <li><a href="https://www.incredibleindia.org/content/incredible-india-v2/en/destinations/varanasi.html" target="_blank" rel="noopener nofollow">Incredible India â€“ Varanasi</a></li>
       <li><a href="https://www.indiatourism.gov.in/" target="_blank" rel="noopener nofollow">Ministry of Tourism, Government of India</a></li>
-      <li><a href="https://www.culturalindia.net/indian-religions/rituals/ganga-aarti.html" target="_blank" rel="noopener nofollow">Cultural India – Ganga Aarti Rituals</a></li>
+      <li><a href="https://www.culturalindia.net/indian-religions/rituals/ganga-aarti.html" target="_blank" rel="noopener nofollow">Cultural India â€“ Ganga Aarti Rituals</a></li>
     </ul>
   </div>
 </section>

@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
 
-{% block title %}About Kashi Ganga — Vedic Priests & Sacred Ceremony Services{% endblock %}
+{% block title %}About Kashi Ganga â€” Vedic Priests & Sacred Ceremony Services{% endblock %}
 {% block meta_description %}Discover Kashi Ganga's heritage of authentic Vedic ceremonies, experienced priests, and sacred Ganga Aarti traditions serving Varanasi for generations.{% endblock %}
 {% block meta_keywords %}Vedic Priests Varanasi, Authentic Ganga Aarti, Sacred Ceremony Services, Hindu Rituals, Spiritual Traditions, Varanasi Heritage{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-aarti.jpg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -12,8 +11,8 @@
   "@type": "Organization",
   "name": "Kashi Ganga",
   "description": "Professional Vedic ceremony and sacred Ganga Aarti services in Varanasi",
-  "url": "{{ request.scheme }}://{{ request.get_host }}",
-  "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.png' %}",
+  "url": "{{ site_origin }}",
+  "logo": "{{ site_origin }}/static/images/logo.png",
   "sameAs": [
     "https://www.facebook.com/kashiganga",
     "https://www.instagram.com/kashiganga"
@@ -35,12 +34,12 @@
 <section class="page-hero">
   <div class="page-hero-content container">
     <div class="section-badge mx-auto mb-3" style="background:rgba(249,183,51,0.15); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-      🙏 Our Story
+      ðŸ™ Our Story
     </div>
     <h1 class="page-hero-title">About <span>Kashi Ganga</span></h1>
     <p class="page-hero-sub">A Varanasi-based team dedicated to authentic Ganga Aarti, sacred rituals, and family ceremonies with dignity.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{% url 'home' %}">Home</a>
+      <a href="{{ url_for('home') }}">Home</a>
       <span class="sep">/</span>
       <span>About Us</span>
     </nav>
@@ -52,11 +51,11 @@
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 fade-in-up">
         <div class="about-intro-img">
-          <div class="img-bg">🕉️</div>
+          <div class="img-bg">ðŸ•‰ï¸</div>
         </div>
       </div>
       <div class="col-lg-6 fade-in-up">
-        <div class="section-badge">🪔 Who We Are</div>
+        <div class="section-badge">ðŸª” Who We Are</div>
         <h2 class="section-title">Guardians of <span>Sacred Tradition</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:16px;">
@@ -82,16 +81,16 @@
 <section class="section-padding why-us-section">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge" style="background:rgba(249,183,51,0.12); color:var(--secondary); border-color:rgba(249,183,51,0.3);">🌟 Our Values</div>
+      <div class="section-badge" style="background:rgba(249,183,51,0.12); color:var(--secondary); border-color:rgba(249,183,51,0.3);">ðŸŒŸ Our Values</div>
       <h2 class="section-title" style="color:white;">Mission, Vision & <span style="color:var(--secondary);">Values</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle" style="color:rgba(255,255,255,0.65);">We blend ancient ritual discipline with clear communication and modern booking convenience.</p>
     </div>
 
     <div class="row g-4">
-      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">🎯</span><h4 class="feature-box-title">Our Mission</h4><p class="feature-box-text">To make authentic Vedic ceremonies accessible to every family, preserving living traditions while adapting to modern needs with dignity and reverence.</p></div></div>
-      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">🔭</span><h4 class="feature-box-title">Our Vision</h4><p class="feature-box-text">To be the most trusted name for sacred ceremonies in Varanasi by offering reliable, respectful, and spiritually grounded service.</p></div></div>
-      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">💎</span><h4 class="feature-box-title">Our Values</h4><p class="feature-box-text">Devotion, integrity, authenticity, respect, and transparent communication for every family that trusts us with their sacred moments.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">ðŸŽ¯</span><h4 class="feature-box-title">Our Mission</h4><p class="feature-box-text">To make authentic Vedic ceremonies accessible to every family, preserving living traditions while adapting to modern needs with dignity and reverence.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">ðŸ”­</span><h4 class="feature-box-title">Our Vision</h4><p class="feature-box-text">To be the most trusted name for sacred ceremonies in Varanasi by offering reliable, respectful, and spiritually grounded service.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="feature-box fade-in-up"><span class="feature-box-icon">ðŸ’Ž</span><h4 class="feature-box-title">Our Values</h4><p class="feature-box-text">Devotion, integrity, authenticity, respect, and transparent communication for every family that trusts us with their sacred moments.</p></div></div>
     </div>
   </div>
 </section>
@@ -99,17 +98,17 @@
 <section class="section-padding" style="background: var(--bg-light);">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">👳 Meet Our Pandits</div>
+      <div class="section-badge">ðŸ‘³ Meet Our Pandits</div>
       <h2 class="section-title">The <span>Sacred Guardians</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Our priests and coordinators keep ceremonies organized, calm, and spiritually complete.</p>
     </div>
 
     <div class="row g-4 justify-content-center">
-      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">🧘</div><div class="priest-card-name">Pt. Ramesh Sharma</div><div class="priest-card-role">Head Priest & Founder</div><div class="priest-card-exp">Leads major rituals and oversees ceremony quality with 25+ years of Vedic practice.</div></div></div>
-      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">🕉️</div><div class="priest-card-name">Pt. Suresh Mishra</div><div class="priest-card-role">Senior Vedic Priest</div><div class="priest-card-exp">Specializes in wedding ceremonies, havan rituals, and Ganga Aarti arrangements.</div></div></div>
-      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">🪔</div><div class="priest-card-name">Pt. Dinesh Tiwari</div><div class="priest-card-role">Ritual Specialist</div><div class="priest-card-exp">Guides Satyanarayan Puja, Mundan, Namkaran, and other family observances.</div></div></div>
-      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">📿</div><div class="priest-card-name">Pt. Arun Pandey</div><div class="priest-card-role">Ceremony Coordinator</div><div class="priest-card-exp">Coordinates booking, materials, timing, and on-site flow for smooth execution.</div></div></div>
+      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">ðŸ§˜</div><div class="priest-card-name">Pt. Ramesh Sharma</div><div class="priest-card-role">Head Priest & Founder</div><div class="priest-card-exp">Leads major rituals and oversees ceremony quality with 25+ years of Vedic practice.</div></div></div>
+      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">ðŸ•‰ï¸</div><div class="priest-card-name">Pt. Suresh Mishra</div><div class="priest-card-role">Senior Vedic Priest</div><div class="priest-card-exp">Specializes in wedding ceremonies, havan rituals, and Ganga Aarti arrangements.</div></div></div>
+      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">ðŸª”</div><div class="priest-card-name">Pt. Dinesh Tiwari</div><div class="priest-card-role">Ritual Specialist</div><div class="priest-card-exp">Guides Satyanarayan Puja, Mundan, Namkaran, and other family observances.</div></div></div>
+      <div class="col-lg-3 col-md-6 col-sm-10 fade-in-up"><div class="priest-card"><div class="priest-card-img-placeholder">ðŸ“¿</div><div class="priest-card-name">Pt. Arun Pandey</div><div class="priest-card-role">Ceremony Coordinator</div><div class="priest-card-exp">Coordinates booking, materials, timing, and on-site flow for smooth execution.</div></div></div>
     </div>
   </div>
 </section>
@@ -118,19 +117,19 @@
   <div class="container">
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 fade-in-up">
-        <div class="section-badge">🏛️ The Sacred City</div>
+        <div class="section-badge">ðŸ›ï¸ The Sacred City</div>
         <h2 class="section-title">Why <span>Varanasi</span>?</h2>
         <div class="section-divider left"></div>
-        <p style="color:var(--text-muted); line-height:1.9; margin-bottom:16px;">Varanasi is one of the world’s oldest continuously inhabited cities and a center of devotion for millions. The ghats, temples, and evening aarti create a living spiritual atmosphere that is unlike anywhere else.</p>
+        <p style="color:var(--text-muted); line-height:1.9; margin-bottom:16px;">Varanasi is one of the worldâ€™s oldest continuously inhabited cities and a center of devotion for millions. The ghats, temples, and evening aarti create a living spiritual atmosphere that is unlike anywhere else.</p>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:16px;">We work here because the ceremony is not just a performance; it is part of a living tradition. Our role is to make that tradition accessible, organized, and respectful for every guest and family.</p>
         <p style="color:var(--text-muted); line-height:1.9;">When you book with us, you are choosing a team that knows the city, the rituals, and the expectations of both local devotees and visiting families.</p>
       </div>
       <div class="col-lg-6 fade-in-up">
         <div class="row g-3">
-          <div class="col-6"><div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">🏛️</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Ancient City</div><div style="font-size: 0.8rem; opacity: 0.8;">Living heritage and devotion</div></div></div>
-          <div class="col-6"><div style="background: linear-gradient(135deg, var(--secondary-dark), var(--secondary)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: var(--dark);"><div style="font-size: 2.5rem; margin-bottom: 10px;">🛕</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Sacred Temples</div><div style="font-size: 0.8rem; opacity: 0.7;">A city shaped by worship</div></div></div>
-          <div class="col-6"><div style="background: linear-gradient(135deg, #5a3010, var(--dark-mid)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">🌊</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Holy Ghats</div><div style="font-size: 0.8rem; opacity: 0.8;">Where ceremony meets river</div></div></div>
-          <div class="col-6"><div style="background: linear-gradient(135deg, var(--primary-light), var(--primary)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">🔥</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Daily Aarti</div><div style="font-size: 0.8rem; opacity: 0.8;">A ritual people come to witness</div></div></div>
+          <div class="col-6"><div style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">ðŸ›ï¸</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Ancient City</div><div style="font-size: 0.8rem; opacity: 0.8;">Living heritage and devotion</div></div></div>
+          <div class="col-6"><div style="background: linear-gradient(135deg, var(--secondary-dark), var(--secondary)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: var(--dark);"><div style="font-size: 2.5rem; margin-bottom: 10px;">ðŸ›•</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Sacred Temples</div><div style="font-size: 0.8rem; opacity: 0.7;">A city shaped by worship</div></div></div>
+          <div class="col-6"><div style="background: linear-gradient(135deg, #5a3010, var(--dark-mid)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">ðŸŒŠ</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Holy Ghats</div><div style="font-size: 0.8rem; opacity: 0.8;">Where ceremony meets river</div></div></div>
+          <div class="col-6"><div style="background: linear-gradient(135deg, var(--primary-light), var(--primary)); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; color: white;"><div style="font-size: 2.5rem; margin-bottom: 10px;">ðŸ”¥</div><div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px;">Daily Aarti</div><div style="font-size: 0.8rem; opacity: 0.8;">A ritual people come to witness</div></div></div>
         </div>
       </div>
     </div>
@@ -141,7 +140,7 @@
   <div class="container text-center" style="position:relative; z-index:1;">
     <div class="fade-in-up">
       <h3 style="color:white; font-family:var(--font-heading); font-size: 1.8rem; margin-bottom:16px;">Ready to Experience the Sacred?</h3>
-      <a href="{% url 'booking' %}" class="btn-outline-custom" style="border-color:white; color:white;"><i class="fas fa-hands-praying"></i> Book a Ceremony</a>
+      <a href="{{ url_for('booking') }}" class="btn-outline-custom" style="border-color:white; color:white;"><i class="fas fa-hands-praying"></i> Book a Ceremony</a>
     </div>
   </div>
 </section>

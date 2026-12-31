@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<section class="section-padding">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>Admin Dashboard</h1>
+      <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button class="btn btn-outline-danger">Logout</button></form>
+    </div>
+    <h2>Bookings</h2>
+    <div class="table-responsive mb-5">
+      <table class="table table-striped">
+        <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Event</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>{% for booking in bookings %}
+        <tr><td>{{ booking.name }}</td><td>{{ booking.phone }}</td><td>{{ booking.email }}</td><td>{{ booking.event_type }}</td><td>{{ booking.event_date }}</td><td>{{ booking.status }}</td>
+        <td><form method="post" action="/admin/bookings/{{ booking.id }}/status"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><select name="status" class="form-select d-inline w-auto"><option value="pending" {% if booking.status == 'pending' %}selected{% endif %}>Pending</option><option value="confirmed" {% if booking.status == 'confirmed' %}selected{% endif %}>Confirmed</option><option value="completed" {% if booking.status == 'completed' %}selected{% endif %}>Completed</option><option value="cancelled" {% if booking.status == 'cancelled' %}selected{% endif %}>Cancelled</option></select><button class="btn btn-sm btn-primary ms-2">Update</button></form></td></tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+    <h2>Service Reviews</h2>
+    <div class="table-responsive mb-5">
+      <table class="table table-striped"><thead><tr><th>Name</th><th>Service</th><th>Rating</th><th>Location</th><th>Active</th><th>Action</th></tr></thead><tbody>
+      {% for review in reviews %}<tr><td>{{ review.name }}</td><td>{{ review.service_type }}</td><td>{{ review.rating }}</td><td>{{ review.location }}</td><td>{{ review.is_active }}</td><td><form method="post" action="/admin/reviews/{{ review.id }}/toggle"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button class="btn btn-sm btn-secondary">Toggle</button></form></td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <h2>Gallery</h2>
+    <div class="table-responsive">
+      <table class="table table-striped"><thead><tr><th>Title</th><th>Category</th><th>Order</th><th>Active</th><th>Action</th></tr></thead><tbody>
+      {% for image in gallery %}<tr><td>{{ image.title }}</td><td>{{ image.category }}</td><td>{{ image.order }}</td><td>{{ image.is_active }}</td><td><form method="post" action="/admin/gallery/{{ image.id }}/toggle"><input type="hidden" name="csrf_token" value="{{ csrf_token }}" /><button class="btn btn-sm btn-secondary">Toggle</button></form></td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </div>
+</section>
+{% endblock %}

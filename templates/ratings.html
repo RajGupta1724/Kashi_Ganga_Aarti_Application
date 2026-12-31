@@ -1,21 +1,20 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block title %}Visitor Ratings | Kashi Ganga Aarti{% endblock %}
 {% block meta_description %}Read and submit verified visitor ratings for Kashi Ganga Aarti services in Varanasi.{% endblock %}
 {% block meta_keywords %}Kashi Ganga ratings, visitor reviews, Ganga Aarti feedback, Varanasi service ratings, ceremony reviews{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-aarti.jpg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}
 
 {% block content %}
 <section class="page-hero">
   <div class="page-hero-content container">
     <div class="section-badge mx-auto mb-3" style="background:rgba(249,183,51,0.15); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-      ⭐ Visitor Ratings
+      â­ Visitor Ratings
     </div>
     <h1 class="page-hero-title">Ratings for <span>Kashi Ganga</span></h1>
     <p class="page-hero-sub">Leave feedback about your ceremony and read what other families experienced.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{% url 'home' %}">Home</a>
+      <a href="{{ url_for('home') }}">Home</a>
       <span class="sep">/</span>
       <span>Ratings</span>
     </nav>
@@ -25,7 +24,7 @@
 <section class="section-padding rating-section" id="ratings">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">⭐ Visitor Ratings</div>
+      <div class="section-badge">â­ Visitor Ratings</div>
       <h2 class="section-title">Rate Our <span>Service Experience</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Share how your ceremony went and help future visitors choose the right service.</p>
@@ -33,15 +32,15 @@
 
     <div class="rating-layout fade-in-up">
       <div class="rating-primary-column">
-        <div class="rating-summary-card" data-average-rating="{{ average_service_rating|default:'0' }}" data-review-count="{{ service_review_count|default:'0' }}">
+        <div class="rating-summary-card" data-average-rating="{{ average_service_rating|default("0") }}" data-review-count="{{ service_review_count|default("0") }}">
           <div class="rating-summary-head">
             <div>
               <div class="rating-summary-label">Average Rating</div>
-              <div class="rating-summary-value" id="averageRatingValue">{{ average_service_rating|default:'0' }}</div>
+              <div class="rating-summary-value" id="averageRatingValue">{{ average_service_rating|default("0") }}</div>
             </div>
             <div class="rating-summary-stars" id="averageRatingStars" aria-label="Average rating">
-              {% for _ in "12345"|make_list %}
-                {% if forloop.counter <= average_service_rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+              {% for _ in range(5) %}
+                {% if loop.index <= average_service_rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
               {% endfor %}
             </div>
           </div>
@@ -52,25 +51,29 @@
           <h3 class="section-title rating-card-title">Leave a Rating</h3>
           <p class="section-subtitle rating-card-subtitle">Tell us what you experienced and rate the ceremony from 1 to 5.</p>
           <form method="post" id="serviceReviewForm" class="rating-form" novalidate>
-            {% csrf_token %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
             <div class="rating-form-grid">
               <div class="field-group">
-                <label class="form-label">{{ review_form.name.label }}</label>
-                {{ review_form.name }}
-                {{ review_form.name.errors }}
+                <label class="form-label">Your Name</label>
+                <input type="text" name="name" class="form-control" value="{{ review_form.fields.name.value if review_form.fields else '' }}" placeholder="Your name" />
+                {% if review_form.errors.name %}<div class="text-danger">{{ review_form.errors.name[0] }}</div>{% endif %}
               </div>
               <div class="field-group">
-                <label class="form-label">{{ review_form.location.label }}</label>
-                {{ review_form.location }}
-                {{ review_form.location.errors }}
+                <label class="form-label">Location</label>
+                <input type="text" name="location" class="form-control" value="{{ review_form.fields.location.value if review_form.fields else '' }}" placeholder="City / Location (optional)" />
               </div>
               <div class="field-group">
-                <label class="form-label">{{ review_form.service_type.label }}</label>
-                {{ review_form.service_type }}
-                {{ review_form.service_type.errors }}
+                <label class="form-label">Service You Used</label>
+                <select name="service_type" class="form-control form-select">
+                  <option value="wedding" {% if review_form.fields and review_form.fields.service_type.value == 'wedding' %}selected{% endif %}>Wedding Ganga Aarti</option>
+                  <option value="birthday" {% if review_form.fields and review_form.fields.service_type.value == 'birthday' %}selected{% endif %}>Birthday Aarti</option>
+                  <option value="anniversary" {% if review_form.fields and review_form.fields.service_type.value == 'anniversary' %}selected{% endif %}>Anniversary Aarti</option>
+                  <option value="spiritual" {% if review_form.fields and review_form.fields.service_type.value == 'spiritual' %}selected{% endif %}>Spiritual Ceremonies</option>
+                  <option value="ganga_aarti" {% if review_form.fields and review_form.fields.service_type.value == 'ganga_aarti' %}selected{% endif %}>Ganga Evening Aarti</option>
+                </select>
               </div>
               <div class="field-group rating-field-group">
-                <label class="form-label">{{ review_form.rating.label }}</label>
+                <label class="form-label">Rating</label>
                 <div class="rating-stars" id="ratingStars" data-rating-stars>
                   <button type="button" class="rating-star" data-rating-value="1" aria-label="1 star"><i class="far fa-star"></i></button>
                   <button type="button" class="rating-star" data-rating-value="2" aria-label="2 stars"><i class="far fa-star"></i></button>
@@ -78,13 +81,13 @@
                   <button type="button" class="rating-star" data-rating-value="4" aria-label="4 stars"><i class="far fa-star"></i></button>
                   <button type="button" class="rating-star" data-rating-value="5" aria-label="5 stars"><i class="far fa-star"></i></button>
                 </div>
-                <div class="rating-select-sr-only">{{ review_form.rating }}</div>
-                {{ review_form.rating.errors }}
+                <div class="rating-select-sr-only"><select name="rating" class="form-select" aria-label="Rating"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option></select></div>
+                {% if review_form.errors.rating %}<div class="text-danger">{{ review_form.errors.rating[0] }}</div>{% endif %}
               </div>
               <div class="field-group field-group-full">
-                <label class="form-label">{{ review_form.review.label }}</label>
-                {{ review_form.review }}
-                {{ review_form.review.errors }}
+                <label class="form-label">Your Review</label>
+                <textarea name="review" class="form-control" rows="4" placeholder="Tell visitors what you liked...">{{ review_form.fields.review.value if review_form.fields else '' }}</textarea>
+                {% if review_form.errors.review %}<div class="text-danger">{{ review_form.errors.review[0] }}</div>{% endif %}
               </div>
             </div>
             <div class="rating-form-actions">
@@ -98,7 +101,7 @@
 
       <aside class="rating-feed-card" aria-labelledby="recentRatingsHeading">
         <div class="rating-feed-header">
-          <div class="section-badge">🗂 Recent Ratings</div>
+          <div class="section-badge">ðŸ—‚ Recent Ratings</div>
           <h3 class="section-title rating-feed-title" id="recentRatingsHeading">Submitted <span>Visitor Feedback</span></h3>
           <p class="rating-feed-subtitle">New ratings appear here without overlapping the layout, even on narrow screens.</p>
         </div>
@@ -106,16 +109,16 @@
           {% for review in recent_reviews %}
           <article class="rating-feed-item" data-rating-card data-rating="{{ review.rating }}">
             <div class="rating-feed-item-head">
-              <div class="rating-feed-avatar">{{ review.name|first }}</div>
+              <div class="rating-feed-avatar">{{ review.name[0] }}</div>
               <div class="rating-feed-meta">
                 <div class="rating-feed-name">{{ review.name }}</div>
-                <div class="rating-feed-submeta">{{ review.get_service_type_display }}{% if review.location %} · {{ review.location }}{% endif %}</div>
+                <div class="rating-feed-submeta">{{ review.get_service_type_display }}{% if review.location %} Â· {{ review.location }}{% endif %}</div>
               </div>
               <div class="rating-feed-score">{{ review.rating }}/5</div>
             </div>
             <div class="rating-feed-stars" aria-label="{{ review.rating }} out of 5 stars">
-              {% for _ in "12345"|make_list %}
-                {% if forloop.counter <= review.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
+              {% for _ in range(5) %}
+                {% if loop.index <= review.rating %}<i class="fas fa-star"></i>{% else %}<i class="far fa-star"></i>{% endif %}
               {% endfor %}
             </div>
             <p class="rating-feed-text">{{ review.review }}</p>

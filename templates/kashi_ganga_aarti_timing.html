@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Ganga Aarti Timing & Schedule | Varanasi Daily Ceremony - Kashi Ganga{% endblock %}
 {% block meta_description %}Ganga Aarti timings in Varanasi: Morning aarti at 5:00 AM, Evening ceremony 6:00-7:30 PM depending on season. Plan your visit to the holy ghats.{% endblock %}
 {% block meta_keywords %}Ganga Aarti Timing, Varanasi Aarti Schedule, Ceremony Hours, Daily Spiritual Rituals, Best Time Visit Varanasi, Ghat Timings{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-aarti.jpg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/hero-aarti.jpg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -26,7 +25,7 @@
   "startDate": "2026-01-01T05:00:00",
   "endDate": "2026-12-31T19:00:00",
   "recurrenceRule": "FREQ=DAILY",
-  "offers": {"@type": "Offer", "url": "{{ request.scheme }}://{{ request.get_host }}/ganga-aarti-booking/", "price": "0", "priceCurrency": "INR"}
+  "offers": {"@type": "Offer", "url": "{{ site_origin }}/ganga-aarti-booking/", "price": "0", "priceCurrency": "INR"}
 }
 </script>
 {% endblock %}
@@ -35,13 +34,13 @@
 <p>Discover the exact timings for the mesmerizing Ganga Aarti in Varanasi. Plan your visit to witness this spiritual spectacle at the right moment.</p>
 <h2>Ganga Aarti Timings (2026)</h2>
 <ul>
-  <li><strong>Summer (April–October):</strong> 6:30 PM – 7:30 PM</li>
-  <li><strong>Winter (November–March):</strong> 6:00 PM – 7:00 PM</li>
+  <li><strong>Summer (Aprilâ€“October):</strong> 6:30 PM â€“ 7:30 PM</li>
+  <li><strong>Winter (Novemberâ€“March):</strong> 6:00 PM â€“ 7:00 PM</li>
 </ul>
 <h3>Morning Aarti</h3>
 <p>Starts at 5:00 AM daily at Dashashwamedh Ghat and Assi Ghat.</p>
 <h3>Evening Aarti</h3>
-<p>Begins at sunset, usually between 6:00–7:00 PM depending on the season.</p>
+<p>Begins at sunset, usually between 6:00â€“7:00 PM depending on the season.</p>
 <h2>Best Time to Visit</h2>
 <p>Arrive at least 45 minutes early for the best view. Weekends and festivals are more crowded.</p>
 <p>For more details or to book your spot, <a href="/ganga-aarti-booking">click here</a>.</p>

@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Dashashwamedh Ghat Aarti | Historic Varanasi Ceremony - Kashi Ganga{% endblock %}
 {% block meta_description %}Experience the legendary Ganga Aarti at Dashashwamedh Ghat, Varanasi's most sacred riverfront. Learn the history and reserve your seat for this spiritual spectacle.{% endblock %}
 {% block meta_keywords %}Dashashwamedh Ghat, Varanasi Aarti, Sacred Ceremony, Historic Ghat, Vedic Rituals, Spiritual Experience, Ganga Worship{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/aarti.jpeg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/aarti.jpeg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -19,16 +18,16 @@
     "addressCountry": "IN"
   },
   "description": "One of the oldest and most significant ghats in Varanasi, famous for the daily Ganga Aarti ceremony",
-  "url": "{{ request.scheme }}://{{ request.get_host }}/dashashwamedh-ghat-aarti/",
-  "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/aarti.jpeg' %}"
+  "url": "{{ site_origin }}/dashashwamedh-ghat-aarti/",
+  "image": "{{ site_origin }}/static/images/aarti.jpeg"
 }
 </script>
 {% endblock %}
 {% block content %}
 <h1>Dashashwamedh Ghat Aarti</h1>
-<p>Learn about the legendary Ganga Aarti at Dashashwamedh Ghat, Varanasi’s most iconic riverfront.</p>
+<p>Learn about the legendary Ganga Aarti at Dashashwamedh Ghat, Varanasiâ€™s most iconic riverfront.</p>
 <h2>History of Dashashwamedh Ghat</h2>
-<p>Dashashwamedh Ghat is one of the oldest and most significant ghats in Varanasi, believed to be created by Lord Brahma to welcome Lord Shiva. The name means “the ghat of ten sacrificed horses.”</p>
+<p>Dashashwamedh Ghat is one of the oldest and most significant ghats in Varanasi, believed to be created by Lord Brahma to welcome Lord Shiva. The name means â€œthe ghat of ten sacrificed horses.â€</p>
 <h2>Importance of the Aarti</h2>
 <p>The evening Ganga Aarti here is a grand spiritual event, attracting thousands of devotees and tourists daily. Priests perform rituals with lamps, incense, and chanting, creating a mesmerizing atmosphere.</p>
 <h2>What to Expect</h2>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login | Kashi Ganga</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="container" style="max-width:420px;margin-top:15vh;">
+    <div class="booking-form-wrapper">
+      <h1 style="font-size:1.8rem;">Administrator Login</h1>
+      {% if login_error %}<div class="alert alert-danger">{{ login_error }}</div>{% endif %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+        <label class="form-label">Username</label>
+        <input class="form-control mb-3" name="username" autocomplete="username" required />
+        <label class="form-label">Password</label>
+        <input class="form-control mb-3" type="password" name="password" autocomplete="current-password" required />
+        <button class="btn-primary-custom w-100 justify-content-center" type="submit">Sign In</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

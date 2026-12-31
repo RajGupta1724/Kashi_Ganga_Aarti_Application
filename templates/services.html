@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
 
-{% block title %}Spiritual Services — Wedding, Birthday & Ceremony Aarti | Kashi Ganga{% endblock %}
+{% block title %}Spiritual Services â€” Wedding, Birthday & Ceremony Aarti | Kashi Ganga{% endblock %}
 {% block meta_description %}Authentic Ganga Aarti services in Varanasi: Wedding Aarti, Birthday Puja, Anniversary Ceremony, Satyanarayan Puja, and spiritual ceremonies by experienced Vedic priests.{% endblock %}
 {% block meta_keywords %}Wedding Ganga Aarti Varanasi, Birthday Aarti Booking, Anniversary Ceremony, Spiritual Puja Services, Satyanarayan Puja Varanasi, Vedic Priests{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/wedding.jpeg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/wedding.jpeg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -29,28 +28,28 @@
 <section class="page-hero">
   <div class="page-hero-content container">
     <div class="section-badge mx-auto mb-3" style="background:rgba(249,183,51,0.15); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-      🪔 Sacred Services
+      ðŸª” Sacred Services
     </div>
     <h1 class="page-hero-title">Our <span>Spiritual Services</span></h1>
     <p class="page-hero-sub">Authentic Vedic ceremonies for every sacred occasion, performed by experienced priests on the holy banks of the Ganga.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{% url 'home' %}">Home</a>
+      <a href="{{ url_for('home') }}">Home</a>
       <span class="sep">/</span>
       <span>Services</span>
     </nav>
     <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
-      <a href="{% url 'wedding_ganga_aarti' %}" class="btn-outline-custom">Wedding Ganga Aarti</a>
-      <a href="{% url 'birthday_ganga_aarti' %}" class="btn-outline-custom">Birthday Ganga Aarti</a>
-      <a href="{% url 'anniversary_ganga_aarti' %}" class="btn-outline-custom">Anniversary Ganga Aarti</a>
-      <a href="{% url 'private_ganga_aarti' %}" class="btn-outline-custom">Private Ganga Aarti</a>
-      <a href="{% url 'corporate_ganga_aarti' %}" class="btn-outline-custom">Corporate Ganga Aarti</a>
+      <a href="{{ url_for('wedding_ganga_aarti') }}" class="btn-outline-custom">Wedding Ganga Aarti</a>
+      <a href="{{ url_for('birthday_ganga_aarti') }}" class="btn-outline-custom">Birthday Ganga Aarti</a>
+      <a href="{{ url_for('anniversary_ganga_aarti') }}" class="btn-outline-custom">Anniversary Ganga Aarti</a>
+      <a href="{{ url_for('private_ganga_aarti') }}" class="btn-outline-custom">Private Ganga Aarti</a>
+      <a href="{{ url_for('corporate_ganga_aarti') }}" class="btn-outline-custom">Corporate Ganga Aarti</a>
     </div>
   </div>
 </section>
 
 
 <!-- ============================================================
-     SERVICES — DETAILED
+     SERVICES â€” DETAILED
 ============================================================ -->
 <section class="section-padding">
   <div class="container">
@@ -59,11 +58,11 @@
     <div class="row g-5 align-items-center mb-5 pb-5" style="border-bottom: 1px solid var(--border);">
       <div class="col-lg-6 order-lg-1 fade-in-up">
         <div style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 380px; display:flex; align-items:center; justify-content:center; background: #fff;">
-          <img src="{% static 'images/wedding.jpeg' %}" alt="Wedding Ganga Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+          <img src="/static/images/wedding.jpeg" alt="Wedding Ganga Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6 order-lg-2 fade-in-up">
-        <div class="section-badge">🌸 Most Requested</div>
+        <div class="section-badge">ðŸŒ¸ Most Requested</div>
         <h2 class="section-title">Wedding <span>Ganga Aarti</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:20px;">
@@ -80,7 +79,7 @@
           <li>Customizable duration</li>
         </ul>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'booking' %}" class="btn-primary-custom">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom">
             <i class="fas fa-calendar-alt"></i> Book Now
           </a>
           <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20I%20want%20to%20inquire%20about%20Wedding%20Ganga%20Aarti%20booking." target="_blank" class="btn-outline-custom">
@@ -98,11 +97,11 @@
         </div>
       </div>
       <div class="col-lg-6 order-lg-1 fade-in-up">
-        <div class="section-badge">🎂 For All Ages</div>
+        <div class="section-badge">ðŸŽ‚ For All Ages</div>
         <h2 class="section-title">Birthday <span>Aarti</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:20px;">
-          Celebrate the gift of life at the holiest of rivers. A Birthday Aarti at the Ganga is a profoundly personal ceremony that invokes divine blessings for health, prosperity and happiness in the coming year. Suitable for all ages — children, adults, and elders alike.
+          Celebrate the gift of life at the holiest of rivers. A Birthday Aarti at the Ganga is a profoundly personal ceremony that invokes divine blessings for health, prosperity and happiness in the coming year. Suitable for all ages â€” children, adults, and elders alike.
         </p>
         <ul class="service-card-features mb-4" style="column-count:2; gap:10px;">
           <li>Personalized Sankalp</li>
@@ -115,7 +114,7 @@
           <li>Joyful atmosphere</li>
         </ul>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'booking' %}" class="btn-primary-custom">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom">
             <i class="fas fa-calendar-alt"></i> Book Now
           </a>
           <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20I%20want%20to%20book%20a%20Birthday%20Aarti%20in%20Varanasi." target="_blank" class="btn-outline-custom">
@@ -129,12 +128,12 @@
     <div class="row g-5 align-items-center mb-5 pb-5" style="border-bottom: 1px solid var(--border);">
       <div class="col-lg-6 order-lg-1 fade-in-up">
         <div style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 380px; display:flex; align-items:center; justify-content:center; background: #fff;">
-          <img src="{% static 'images/wedd.jpeg' %}" alt="Anniversary Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+          <img src="/static/images/wedd.jpeg" alt="Anniversary Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6 order-lg-2 fade-in-up">
         <div class="section-badge" style="background:rgba(249,183,51,0.12); color:var(--secondary-dark); border-color:rgba(249,183,51,0.3);">
-          💑 Couples Special
+          ðŸ’‘ Couples Special
         </div>
         <h2 class="section-title">Anniversary <span>Aarti</span></h2>
         <div class="section-divider left"></div>
@@ -152,7 +151,7 @@
           <li>Photography guidance</li>
         </ul>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'booking' %}" class="btn-primary-custom">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom">
             <i class="fas fa-calendar-alt"></i> Book Now
           </a>
           <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20We%20want%20to%20book%20an%20Anniversary%20Aarti%20ceremony." target="_blank" class="btn-outline-custom">
@@ -170,64 +169,64 @@
         </div>
       </div>
       <div class="col-lg-6 order-lg-1 fade-in-up">
-        <div class="section-badge">🕉️ Traditional Pujas</div>
+        <div class="section-badge">ðŸ•‰ï¸ Traditional Pujas</div>
         <h2 class="section-title">Special <span>Spiritual Ceremonies</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:20px;">
-          We perform a wide range of traditional Vedic ceremonies including Satyanarayan Puja, Mundan Ceremony, Griha Pravesh, Pitru Paksha Rituals, and more — both at the sacred Varanasi ghats and at your venue upon request.
+          We perform a wide range of traditional Vedic ceremonies including Satyanarayan Puja, Mundan Ceremony, Griha Pravesh, Pitru Paksha Rituals, and more â€” both at the sacred Varanasi ghats and at your venue upon request.
         </p>
         <div class="row g-2 mb-4">
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Satyanarayan Puja
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Mundan Ceremony
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Griha Pravesh
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Namkaran Puja
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Pitru Paksha
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Rudrabhishek
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Vivah Puja
             </div>
           </div>
           <div class="col-6">
             <div style="background: var(--bg-light); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; font-weight: 500; color: var(--text-body); display: flex; align-items: center; gap: 8px;">
-              <span style="color: var(--secondary);">✦</span>
+              <span style="color: var(--secondary);">âœ¦</span>
               Kashi Vishwanath Darshan
             </div>
           </div>
         </div>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'booking' %}" class="btn-primary-custom">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom">
             <i class="fas fa-calendar-alt"></i> Book Now
           </a>
           <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20I%20want%20to%20inquire%20about%20a%20spiritual%20ceremony." target="_blank" class="btn-outline-custom">
@@ -241,11 +240,11 @@
     <div class="row g-5 align-items-center">
       <div class="col-lg-6 order-lg-1 fade-in-up">
         <div style="border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow-lg); height: 380px; display:flex; align-items:center; justify-content:center; background: #fff;">
-          <img src="{% static 'images/aarti2.jpeg' %}" alt="Ganga Evening Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+          <img src="/static/images/aarti2.jpeg" alt="Ganga Evening Aarti" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
         </div>
       </div>
       <div class="col-lg-6 order-lg-2 fade-in-up">
-        <div class="section-badge">🪔 Sacred Ritual</div>
+        <div class="section-badge">ðŸª” Sacred Ritual</div>
         <h2 class="section-title">Ganga <span>Evening Aarti Experience</span></h2>
         <div class="section-divider left"></div>
         <p style="color:var(--text-muted); line-height:1.9; margin-bottom:20px;">
@@ -259,7 +258,7 @@
           <li>Available every evening at sunset</li>
         </ul>
         <div class="d-flex gap-3 flex-wrap">
-          <a href="{% url 'booking' %}" class="btn-primary-custom">
+          <a href="{{ url_for('booking') }}" class="btn-primary-custom">
             <i class="fas fa-calendar-alt"></i> Book Experience
           </a>
         </div>
@@ -283,7 +282,7 @@
         Every ceremony is unique. Contact us to discuss a custom spiritual service tailored perfectly to your requirements.
       </p>
       <div class="d-flex gap-3 justify-content-center flex-wrap">
-        <a href="{% url 'booking' %}" class="btn-outline-custom" style="border-color:white; color:white;">
+        <a href="{{ url_for('booking') }}" class="btn-outline-custom" style="border-color:white; color:white;">
           <i class="fas fa-envelope"></i> Send Inquiry
         </a>
         <a href="https://wa.me/{{ whatsapp_number }}?text=Namaste%21%20I%20have%20a%20custom%20ceremony%20request."

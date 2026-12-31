@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | Kashi Ganga{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
+{% block content %}
+<section class="section-padding" style="min-height:70vh;display:flex;align-items:center;">
+  <div class="container text-center">
+    <h1 class="page-hero-title">404 — Page <span>Not Found</span></h1>
+    <p class="section-subtitle">The page you requested does not exist.</p>
+    <a href="{{ url_for('home') }}" class="btn-primary-custom">Return Home</a>
+  </div>
+</section>
+{% endblock %}

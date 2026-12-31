@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block title %}Book Ganga Aarti Ceremony | Varanasi Sacred Services - Kashi Ganga{% endblock %}
 {% block meta_description %}Reserve your sacred Ganga Aarti ceremony: weddings, birthdays, anniversaries, and spiritual services. Our Varanasi team responds within 24 hours to confirm your booking.{% endblock %}
 {% block meta_keywords %}Book Ganga Aarti, Ceremony Booking Varanasi, Reserve Sacred Services, Wedding Booking, Spiritual Ceremony Reservation{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/wedd.jpeg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/wedd.jpeg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -28,12 +27,12 @@
 <section class="page-hero">
   <div class="page-hero-content container">
     <div class="section-badge mx-auto mb-3" style="background:rgba(249,183,51,0.15); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-      📅 Book Your Ceremony
+      ðŸ“… Book Your Ceremony
     </div>
     <h1 class="page-hero-title">Submit <span>Booking Request</span></h1>
     <p class="page-hero-sub">Fill in the details below and our team will reach out within 24 hours to confirm your sacred ceremony.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{% url 'home' %}">Home</a>
+      <a href="{{ url_for('home') }}">Home</a>
       <span class="sep">/</span>
       <span>Book Now</span>
     </nav>
@@ -62,108 +61,110 @@
           </div>
 
           <form method="post" novalidate id="bookingForm">
-            {% csrf_token %}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
 
             <div class="row g-3">
               <!-- Name -->
               <div class="col-md-6">
-                <label for="{{ form.name.id_for_label }}" class="form-label">
+                <label for="name" class="form-label">
                   Full Name <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.name }}
-                {% if form.name.errors %}
+                <input type="text" name="name" class="form-control" maxlength="200" value="{{ form.name }}" placeholder="Your Full Name" />
+                {% if form.errors.name %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.name.errors.0 }}
+                    {{ form.errors.name[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Phone -->
               <div class="col-md-6">
-                <label for="{{ form.phone.id_for_label }}" class="form-label">
+                <label for="phone" class="form-label">
                   Phone Number <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.phone }}
-                {% if form.phone.errors %}
+                <input type="text" name="phone" class="form-control" maxlength="15" value="{{ form.phone }}" placeholder="+91 92350 54005" />
+                {% if form.errors.phone %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.phone.errors.0 }}
+                    {{ form.errors.phone[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Email -->
               <div class="col-12">
-                <label for="{{ form.email.id_for_label }}" class="form-label">
+                <label for="email" class="form-label">
                   Email Address <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.email }}
-                {% if form.email.errors %}
+                <input type="email" name="email" class="form-control" value="{{ form.email }}" placeholder="your@email.com" />
+                {% if form.errors.email %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.email.errors.0 }}
+                    {{ form.errors.email[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Event Type -->
               <div class="col-md-6">
-                <label for="{{ form.event_type.id_for_label }}" class="form-label">
+                <label for="event_type" class="form-label">
                   Event Type <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.event_type }}
-                {% if form.event_type.errors %}
+                <select name="event_type" class="form-control form-select">
+                  <option value="">Select event</option>
+                  <option value="wedding" {% if form.event_type == 'wedding' %}selected{% endif %}>Wedding Ganga Aarti</option>
+                  <option value="birthday" {% if form.event_type == 'birthday' %}selected{% endif %}>Birthday Aarti</option>
+                  <option value="anniversary" {% if form.event_type == 'anniversary' %}selected{% endif %}>Anniversary Aarti</option>
+                  <option value="spiritual" {% if form.event_type == 'spiritual' %}selected{% endif %}>Special Spiritual Ceremony</option>
+                  <option value="satyanarayan" {% if form.event_type == 'satyanarayan' %}selected{% endif %}>Satyanarayan Puja</option>
+                  <option value="mundan" {% if form.event_type == 'mundan' %}selected{% endif %}>Mundan Ceremony</option>
+                  <option value="other" {% if form.event_type == 'other' %}selected{% endif %}>Other</option>
+                </select>
+                {% if form.errors.event_type %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.event_type.errors.0 }}
+                    {{ form.errors.event_type[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Event Date -->
               <div class="col-md-6">
-                <label for="{{ form.event_date.id_for_label }}" class="form-label">
+                <label for="event_date" class="form-label">
                   Event Date <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.event_date }}
-                {% if form.event_date.errors %}
+                <input type="date" name="event_date" class="form-control" value="{{ form.event_date }}" />
+                {% if form.errors.event_date %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.event_date.errors.0 }}
+                    {{ form.errors.event_date[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Location -->
               <div class="col-12">
-                <label for="{{ form.location.id_for_label }}" class="form-label">
+                <label for="location" class="form-label">
                   Event Location <span style="color:var(--primary);">*</span>
                 </label>
-                {{ form.location }}
-                {% if form.location.errors %}
+                <input type="text" name="location" class="form-control" maxlength="500" value="{{ form.location }}" placeholder="Venue / City / Address" />
+                {% if form.errors.location %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.location.errors.0 }}
+                    {{ form.errors.location[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Message -->
               <div class="col-12">
-                <label for="{{ form.message.id_for_label }}" class="form-label">
+                <label for="message" class="form-label">
                   Message / Special Requests
                 </label>
-                {{ form.message }}
-                {% if form.message.errors %}
+                <textarea name="message" class="form-control" rows="4" placeholder="Any special requests, preferences, or questions...">{{ form.message }}</textarea>
+                {% if form.errors.message %}
                   <div class="invalid-feedback d-block" style="font-size:0.82rem; color:#dc3545;">
-                    {{ form.message.errors.0 }}
+                    {{ form.errors.message[0] }}
                   </div>
                 {% endif %}
               </div>
 
               <!-- Non-field errors -->
-              {% if form.non_field_errors %}
-              <div class="col-12">
-                <div class="alert alert-danger" style="border-radius: var(--radius-md); font-size: 0.9rem;">
-                  {{ form.non_field_errors }}
-                </div>
-              </div>
-              {% endif %}
 
               <!-- Privacy note -->
               <div class="col-12">
@@ -195,7 +196,7 @@
       <div class="col-lg-4 fade-in-up">
         <div class="booking-info-sidebar sticky-top" style="top: 90px;">
           <div class="text-center mb-4">
-            <span style="font-size:3rem;">🙏</span>
+            <span style="font-size:3rem;">ðŸ™</span>
           </div>
           <h3 class="booking-info-title">How Booking Works</h3>
           <p class="booking-info-sub">Simple steps to your sacred ceremony</p>
@@ -274,22 +275,22 @@
   <div class="container">
     <div class="row g-4 text-center">
       <div class="col-md-3 col-6 fade-in-up">
-        <div style="font-size:2.5rem; margin-bottom:10px;">🔒</div>
+        <div style="font-size:2.5rem; margin-bottom:10px;">ðŸ”’</div>
         <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">Secure Booking</div>
         <div style="font-size:0.82rem; color:var(--text-muted);">Your data is protected</div>
       </div>
       <div class="col-md-3 col-6 fade-in-up">
-        <div style="font-size:2.5rem; margin-bottom:10px;">⚡</div>
+        <div style="font-size:2.5rem; margin-bottom:10px;">âš¡</div>
         <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">24-Hour Response</div>
         <div style="font-size:0.82rem; color:var(--text-muted);">We reply quickly</div>
       </div>
       <div class="col-md-3 col-6 fade-in-up">
-        <div style="font-size:2.5rem; margin-bottom:10px;">✅</div>
+        <div style="font-size:2.5rem; margin-bottom:10px;">âœ…</div>
         <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">Flexible Planning</div>
         <div style="font-size:0.82rem; color:var(--text-muted);">We adapt to your needs</div>
       </div>
       <div class="col-md-3 col-6 fade-in-up">
-        <div style="font-size:2.5rem; margin-bottom:10px;">💯</div>
+        <div style="font-size:2.5rem; margin-bottom:10px;">ðŸ’¯</div>
         <div style="font-weight:600; font-size:0.9rem; color:var(--dark-mid);">Satisfaction Guarantee</div>
         <div style="font-size:0.82rem; color:var(--text-muted);">100% dedicated service</div>
       </div>

@@ -1,10 +1,9 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block title %}Ceremony Photo Gallery | Sacred Ganga Aarti Moments - Kashi Ganga{% endblock %}
 {% block meta_description %}Explore stunning photos of authentic Ganga Aarti ceremonies: weddings, birthdays, anniversaries, and spiritual events performed at the sacred ghats of Varanasi.{% endblock %}
 {% block meta_keywords %}Ganga Aarti Photos, Varanasi Ceremony Gallery, Wedding Photography, Sacred Moments, Temple Photography, Divine Ceremonies{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/aarti.jpeg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/aarti.jpeg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -26,12 +25,12 @@
 <section class="page-hero">
   <div class="page-hero-content container">
     <div class="section-badge mx-auto mb-3" style="background:rgba(249,183,51,0.15); color:var(--secondary); border-color:rgba(249,183,51,0.3);">
-      📸 Sacred Moments
+      ðŸ“¸ Sacred Moments
     </div>
     <h1 class="page-hero-title">Ceremony <span>Gallery</span></h1>
     <p class="page-hero-sub">Every photograph tells a sacred story of devotion, love, and divine grace.</p>
     <nav class="page-hero-breadcrumb">
-      <a href="{% url 'home' %}">Home</a>
+      <a href="{{ url_for('home') }}">Home</a>
       <span class="sep">/</span>
       <span>Gallery</span>
     </nav>
@@ -47,11 +46,11 @@
 
     <!-- Filter buttons -->
     <div class="gallery-filter fade-in-up">
-      <a href="{% url 'gallery' %}" class="gallery-filter-btn {% if active_category == 'all' %}active{% endif %}">
+      <a href="{{ url_for('gallery') }}" class="gallery-filter-btn {% if active_category == 'all' %}active{% endif %}">
         All
       </a>
       {% for cat_key, cat_label in categories %}
-      <a href="{% url 'gallery' %}?category={{ cat_key }}"
+      <a href="{{ url_for('gallery') }}?category={{ cat_key }}"
          class="gallery-filter-btn {% if active_category == cat_key %}active{% endif %}">
         {{ cat_label }}
       </a>
@@ -80,14 +79,14 @@
     <div class="gallery-page-grid" id="galleryGrid">
       <!-- Wedding Images -->
       <div class="gallery-page-item fade-in-up">
-        <img src="{% static 'images/wedd.jpeg' %}" alt="Wedding Ceremony" loading="lazy" />
+        <img src="/static/images/wedd.jpeg" alt="Wedding Ceremony" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-images"></i>
           <span>Wedding Ceremony</span>
         </div>
       </div>
       <div class="gallery-page-item fade-in-up">
-        <img src="{% static 'images/wedding.jpeg' %}" alt="Wedding Rituals" loading="lazy" />
+        <img src="/static/images/wedding.jpeg" alt="Wedding Rituals" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-images"></i>
           <span>Wedding Rituals</span>
@@ -95,21 +94,21 @@
       </div>
       <!-- Aarti Images -->
       <div class="gallery-page-item fade-in-up">
-        <img src="{% static 'images/aarti.jpeg' %}" alt="Ganga Aarti" loading="lazy" />
+        <img src="/static/images/aarti.jpeg" alt="Ganga Aarti" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-images"></i>
           <span>Ganga Aarti</span>
         </div>
       </div>
       <div class="gallery-page-item fade-in-up">
-        <img src="{% static 'images/aarti2.jpeg' %}" alt="Evening Aarti" loading="lazy" />
+        <img src="/static/images/aarti2.jpeg" alt="Evening Aarti" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-images"></i>
           <span>Evening Aarti</span>
         </div>
       </div>
       <div class="gallery-page-item fade-in-up">
-        <img src="{% static 'images/hero-aarti.jpg' %}" alt="Hero Aarti" loading="lazy" />
+        <img src="/static/images/hero-aarti.jpg" alt="Hero Aarti" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-images"></i>
           <span>Hero Aarti</span>
@@ -119,11 +118,11 @@
 
     <div class="text-center mt-5 fade-in-up">
       <div style="background: var(--bg-warm); border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 40px; max-width: 500px; margin: 0 auto;">
-        <div style="font-size: 3rem; margin-bottom: 12px;">📸</div>
+        <div style="font-size: 3rem; margin-bottom: 12px;">ðŸ“¸</div>
         <h4 style="font-family: var(--font-heading); color: var(--dark-mid); margin-bottom: 8px;">Gallery Coming Soon</h4>
         <p style="font-size: 0.9rem; color: var(--text-muted);">
           We are adding photos of our beautiful ceremonies. Please visit again soon,
-          or <a href="{% url 'booking' %}" style="color: var(--primary); font-weight: 600;">book a ceremony</a> to experience it yourself!
+          or <a href="{{ url_for('booking') }}" style="color: var(--primary); font-weight: 600;">book a ceremony</a> to experience it yourself!
         </p>
       </div>
     </div>
@@ -151,7 +150,7 @@
 <section class="section-padding" style="background: var(--bg-light);">
   <div class="container">
     <div class="section-header center text-center fade-in-up">
-      <div class="section-badge">🎥 Watch & Feel</div>
+      <div class="section-badge">ðŸŽ¥ Watch & Feel</div>
       <h2 class="section-title">Experience the <span>Ganga Aarti</span></h2>
       <div class="section-divider mx-auto"></div>
       <p class="section-subtitle">Watch the mesmerizing Ganga Aarti ceremony at Assi Ghat, Varanasi.</p>
@@ -169,7 +168,7 @@
           </iframe>
         </div>
         <p class="text-center mt-3" style="font-size:0.85rem; color: var(--text-muted);">
-          The grand Ganga Aarti ceremony at Assi Ghat, Varanasi — one of the world's most magnificent spiritual spectacles.
+          The grand Ganga Aarti ceremony at Assi Ghat, Varanasi â€” one of the world's most magnificent spiritual spectacles.
         </p>
       </div>
     </div>
@@ -184,7 +183,7 @@
       <p style="color:rgba(255,255,255,0.85); font-size:1.05rem; margin-bottom: 20px;">
         Want to create your own sacred memory here?
       </p>
-      <a href="{% url 'booking' %}" class="btn-outline-custom" style="border-color:white; color:white;">
+      <a href="{{ url_for('booking') }}" class="btn-outline-custom" style="border-color:white; color:white;">
         <i class="fas fa-calendar-alt"></i> Book Your Ceremony
       </a>
     </div>

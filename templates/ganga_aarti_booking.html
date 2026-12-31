@@ -1,9 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Book Ganga Aarti Experience | Varanasi Evening Ceremony Seats - Kashi Ganga{% endblock %}
 {% block meta_description %}Reserve your seat for the sacred Ganga Aarti ceremony in Varanasi. Choose from general, VIP, and boat seating options. Authentic spiritual experience on the holy Ganga.{% endblock %}
 {% block meta_keywords %}Ganga Aarti Booking, Varanasi Ceremony Seats, VIP Ghat Seating, Boat Booking, Sacred Ceremony Experience, Spiritual Tourism{% endblock %}
-{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/aarti2.jpeg' %}{% endblock %}
+{% block og_image %}{{ site_origin }}/static/images/aarti2.jpeg{% endblock %}
 {% block extra_head %}
 <script type="application/ld+json">
 {
@@ -37,8 +36,8 @@
 <h2>Price & Seat Types</h2>
 <ul>
   <li><strong>General:</strong> Free (standing areas)</li>
-  <li><strong>VIP:</strong> ₹300–₹500 per person (front row, limited seats)</li>
-  <li><strong>Boat:</strong> ₹200–₹1000 per person (varies by boat type)</li>
+  <li><strong>VIP:</strong> â‚¹300â€“â‚¹500 per person (front row, limited seats)</li>
+  <li><strong>Boat:</strong> â‚¹200â€“â‚¹1000 per person (varies by boat type)</li>
 </ul>
 <p>For booking assistance, <a href="#contact">see our contact section below</a>.</p>
 {% endblock %}

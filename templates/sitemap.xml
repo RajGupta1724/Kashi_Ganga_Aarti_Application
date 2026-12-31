@@ -1,105 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-{% load static %}
-{% with site_root=request.scheme|add:"://"|add:request.get_host %}
-
-
-<url>
-  <loc>{{ site_root }}/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/services/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/wedding-ganga-aarti.html</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.78</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/birthday-ganga-aarti.html</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.78</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/anniversary-ganga-aarti.html</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.78</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/private-ganga-aarti.html</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.78</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/corporate-ganga-aarti.html</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.78</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/about/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/booking/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/privacy-policy/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/disclaimer/</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=wedding</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=birthday</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=anniversary</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=ceremony</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=ganga_aarti</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>{{ site_root }}/gallery/?category=other</loc>
-  <lastmod>{{ lastmod_now }}</lastmod>
-  <priority>0.64</priority>
-</url>
-
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ site_origin }}/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>1.00</priority></url>
+<url><loc>{{ site_origin }}/services/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/wedding-ganga-aarti.html</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.78</priority></url>
+<url><loc>{{ site_origin }}/birthday-ganga-aarti.html</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.78</priority></url>
+<url><loc>{{ site_origin }}/anniversary-ganga-aarti.html</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.78</priority></url>
+<url><loc>{{ site_origin }}/private-ganga-aarti.html</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.78</priority></url>
+<url><loc>{{ site_origin }}/corporate-ganga-aarti.html</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.78</priority></url>
+<url><loc>{{ site_origin }}/gallery/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/about/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/booking/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/privacy-policy/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/disclaimer/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.80</priority></url>
+<url><loc>{{ site_origin }}/kashi-ganga-aarti-timing/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.75</priority></url>
+<url><loc>{{ site_origin }}/ganga-aarti-booking/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.75</priority></url>
+<url><loc>{{ site_origin }}/dashashwamedh-ghat-aarti/</loc><lastmod>{{ lastmod_now }}</lastmod><priority>0.75</priority></url>
 </urlset>
-{% endwith %}
