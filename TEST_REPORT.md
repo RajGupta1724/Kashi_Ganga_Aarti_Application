@@ -12,6 +12,7 @@
 | `git diff --check` | Passed |
 | `python -m alembic upgrade head` against a newly created temporary SQLite database | Passed |
 | Isolated Uvicorn homepage probe | HTTP 200; no LocalBusiness schema was emitted without a verified profile. |
+| Post-deploy smoke check after `b9a2cf6` | `/`, `/services/`, `/sitemap.xml`, and `/health/` each returned HTTP 200. |
 
 Coverage includes public routes, host allowlisting, persisted admin login and role boundaries, CSRF-protected admin operations, safe CMS publication/draft sitemap behavior, SEO overrides, verified LocalBusiness output, reset-token reuse, login throttling, media signature checks, and review moderation.
 
@@ -19,10 +20,10 @@ Two non-failing warnings remain in the test output: Starlette's TestClient repor
 
 ## Not verified in this run
 
-- Production database schema/data compatibility or a production backup restore.
-- Render deployment, DNS, or external traffic switching.
+- Production database backup/restore or a direct inspection of production schema/data.
+- Render rollback procedures, DNS control-plane configuration, or traffic switching.
 - Live Cloudinary uploads/deletes, SMTP delivery, or GA4 behavior with an owner-approved property.
 - Manual responsive/browser review or accessibility audit. A local HTTP probe returned 200, but the browser smoke test could not launch because the Playwright Chromium binary is not installed; no browser download was authorized.
 - Owner confirmation of public NAP, staff, service inclusions, pricing, availability, cancellation terms, or public event schedules.
 
-No production database, deployment, DNS, or third-party credentials were accessed or changed.
+No production database credentials were accessed or printed. The deployed service returned successful route checks after the startup-migration change; no direct production data inspection was performed.
