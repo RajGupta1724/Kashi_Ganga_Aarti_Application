@@ -63,9 +63,9 @@
       {% for img in images %}
       <div class="gallery-page-item fade-in-up"
            data-title="{{ img.title }}"
-           data-src="{{ img.image.url }}"
-           onclick="openLightbox('{{ img.image.url }}', '{{ img.title }}')">
-        <img src="{{ img.image.url }}" alt="{{ img.title }}" loading="lazy" />
+           data-src="{{ img.image_url }}"
+           onclick="openLightbox('{{ img.image_url }}', '{{ img.title }}')">
+        <img src="{{ img.image_url }}" alt="{{ img.title }}" loading="lazy" />
         <div class="overlay">
           <i class="fas fa-search-plus"></i>
           <span>{{ img.title }}</span>
@@ -93,6 +93,13 @@
         </div>
       </div>
       <!-- Aarti Images -->
+      <div class="gallery-page-item fade-in-up">
+        <img src="/static/images/ganga_aarti.jpeg" alt="Ganga Aarti" loading="lazy" />
+        <div class="overlay">
+          <i class="fas fa-images"></i>
+          <span>Ganga Aarti</span>
+        </div>
+      </div>
       <div class="gallery-page-item fade-in-up">
         <img src="/static/images/aarti.jpeg" alt="Ganga Aarti" loading="lazy" />
         <div class="overlay">

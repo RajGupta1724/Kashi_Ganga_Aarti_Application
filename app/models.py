@@ -35,6 +35,10 @@ class Testimonial(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
 
+    @property
+    def image_url(self) -> str | None:
+        return f"/media/{self.image}" if self.image else None
+
 
 class ServiceReview(Base):
     __tablename__ = "main_servicereview"
@@ -63,6 +67,10 @@ class GalleryImage(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     order: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow)
+
+    @property
+    def image_url(self) -> str:
+        return f"/media/{self.image.lstrip('/')}"
 
 
 SERVICE_TYPES = [

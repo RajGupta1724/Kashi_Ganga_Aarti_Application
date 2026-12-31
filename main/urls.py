@@ -1,10 +1,13 @@
 from django.urls import path
-
+from django.views.generic import RedirectView
 from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('home/', views.index, name='home'),
+    # SEO files
+    path('sitemap.xml', views.sitemap_xml, name='sitemap'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
+    path('home/', RedirectView.as_view(url='/', permanent=True)),
     path('ratings/', views.ratings, name='ratings'),
     path('health/', views.health, name='health'),
     path('services/', views.services, name='services'),

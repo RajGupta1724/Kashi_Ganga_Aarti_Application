@@ -46,8 +46,9 @@ app.add_middleware(
 )
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-if (BASE_DIR / "media").exists():
-    app.mount("/media", StaticFiles(directory=BASE_DIR / "media"), name="media")
+MEDIA_DIR = BASE_DIR / "media"
+MEDIA_DIR.mkdir(exist_ok=True)
+app.mount("/media", StaticFiles(directory=MEDIA_DIR), name="media")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 SERVICE_PAGE_DATA = {
@@ -189,10 +190,12 @@ async def not_found(request: Request, exc):
 
 
 @app.get("/", name="index")
-@app.get("/home/", name="home")
 def index(request: Request, db: Session = Depends(get_db)):
     testimonials = db.query(Testimonial).filter(Testimonial.is_active.is_(True)).order_by(Testimonial.created_at.desc()).limit(6).all()
-    gallery_preview = db.query(GalleryImage).filter(GalleryImage.is_active.is_(True)).order_by(GalleryImage.order, GalleryImage.created_at.desc()).limit(6).all()
+    gallery_preview = [
+        {"title": "Ganga Aarti", "image_url": "/static/images/ganga_aarti.jpeg"},
+        *db.query(GalleryImage).filter(GalleryImage.is_active.is_(True)).order_by(GalleryImage.order, GalleryImage.created_at.desc()).limit(5).all(),
+    ]
     reviews = db.query(ServiceReview).filter(ServiceReview.is_active.is_(True))
     avg = db.query(func.avg(ServiceReview.rating)).filter(ServiceReview.is_active.is_(True)).scalar()
     ctx = base_context(request)
@@ -206,6 +209,11 @@ def index(request: Request, db: Session = Depends(get_db)):
         "messages": [],
     })
     return templates.TemplateResponse(request, "index.html", ctx)
+
+
+@app.get("/home/", name="home")
+def home_redirect():
+    return RedirectResponse("/", status_code=301)
 
 
 def review_form_context(errors: dict | None = None, values: dict | None = None) -> dict:
@@ -320,8 +328,11 @@ def gallery(request: Request, category: str = "all", db: Session = Depends(get_d
     if category != "all":
         query = query.filter(GalleryImage.category == category)
     ctx = base_context(request)
+    images = query.order_by(GalleryImage.order, GalleryImage.created_at.desc()).all()
+    if category in {"all", "ganga_aarti"}:
+        images.insert(0, {"title": "Ganga Aarti", "image_url": "/static/images/ganga_aarti.jpeg"})
     ctx.update({
-        "images": query.order_by(GalleryImage.order, GalleryImage.created_at.desc()).all(),
+        "images": images,
         "categories": GALLERY_CATEGORIES,
         "active_category": category,
     })
