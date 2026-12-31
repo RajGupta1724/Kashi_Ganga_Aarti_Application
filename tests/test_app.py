@@ -22,3 +22,9 @@ def test_booking_validation():
 def test_custom_404():
     response = client.get("/missing-page/")
     assert response.status_code == 404
+
+
+def test_host_allowlist_accepts_deployment_hosts_and_rejects_unknown_hosts():
+    for host in ("kashi-ganga-aarti-app.onrender.com", "kashigangaaarti.in", "www.kashigangaaarti.in"):
+        assert client.get("/", headers={"host": host}).status_code == 200
+    assert client.get("/", headers={"host": "untrusted.example"}).status_code == 400
